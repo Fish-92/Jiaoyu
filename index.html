@@ -66,7 +66,7 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 #jzPanel button.primary{background:#2b5d8a;color:#fff;}
 #jzStatus{font-size:12px;color:#41576b;text-align:center;min-height:14px;}
 
-#viewbar{position:sticky;top:8px;z-index:60;display:flex;justify-content:center;padding:4px}
+#viewbar2removed{}
 .segwrap{display:flex;gap:2px;background:rgba(255,255,255,.72);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.85);border-radius:999px;box-shadow:0 4px 16px rgba(30,60,100,.14);padding:3px}
 .vbtn{border:none;background:transparent;color:#41576b;border-radius:999px;padding:7px 20px;font-size:14.5px;cursor:pointer;white-space:nowrap;font-weight:600}
 .vbtn.on{background:#2b5d8a;color:#fff;font-weight:700;box-shadow:0 2px 6px rgba(43,93,138,.35)}
@@ -216,12 +216,28 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 </style>
 
 <style>#tooldock{position:fixed;right:16px;bottom:18px;z-index:99;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-#tooldock #jzPanel{position:absolute;right:0;bottom:112px;display:none}#tooldock>button{width:44px;height:44px;border-radius:50%;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;-webkit-appearance:none;appearance:none;box-sizing:border-box;background-clip:padding-box;overflow:hidden;border:2px solid #2b5d8a;box-shadow:0 2px 8px rgba(0,0,0,.22)}#tocBtn{background:#fff}#tocBtn svg{stroke:#2b5d8a}#jzPen{background:#2b5d8a}#jzPen svg{stroke:#fff}</style>
-<div id="viewbar"><div class="segwrap">
+#tooldock #jzPanel{position:absolute;right:0;bottom:112px;display:none}#tooldock>button{width:44px;height:44px;border-radius:50%;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;-webkit-appearance:none;appearance:none;box-sizing:border-box;background-clip:padding-box;overflow:hidden;border:2px solid #2b5d8a;box-shadow:0 2px 8px rgba(0,0,0,.22)}#tocBtn{background:#fff}#tocBtn svg{stroke:#2b5d8a}#jzPen{background:#2b5d8a}#jzPen svg{stroke:#fff}
+#topbar{display:flex;justify-content:center;padding:20px 14px 12px}
+.tb-pill{display:grid;grid-template-columns:40px auto 40px;column-gap:16px;align-items:center;width:fit-content;background:rgba(255,255,255,.5);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.9);border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 4px 18px rgba(30,60,100,.14);padding:12px 26px}
+.tb-mid{display:flex;align-items:center;gap:10px;justify-self:center}
+.tb-t{font-family:'Kaiti SC','STKaiti','KaiTi',serif;font-size:22px;font-weight:700;color:#2b5d8a;letter-spacing:3px}
+.tb-side{position:relative;width:40px;height:2px;border-radius:2px}
+.tb-side.l{background:linear-gradient(90deg,transparent,#2b5d8a)}
+.tb-side.r{background:linear-gradient(270deg,transparent,#2b5d8a)}
+.tb-side i{position:absolute;top:-2px;width:6px;height:6px;background:#2b5d8a;transform:rotate(45deg);border-radius:1px;opacity:.9}
+.tb-side.l i{left:0}
+.tb-side.r i{right:0}
+#railBtn{position:fixed;right:12px;top:42%;z-index:96;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.88);background:rgba(255,255,255,.8);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);box-shadow:0 4px 14px rgba(30,60,100,.16);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+#railBtn svg{stroke:#2b5d8a}
+#viewbar{position:fixed;right:62px;top:calc(42% - 10px);z-index:95;display:none;flex-direction:column;gap:5px;padding:8px;background:rgba(255,255,255,.8);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:0 6px 20px rgba(30,60,100,.16)}
+</style>
+<div id="topbar"><div class="tb-pill"><span class="tb-side l"><i></i></span><span class="tb-mid"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="#2b5d8a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5L12 4.5l9.5 5L12 14.5z"/><path d="M6.5 11.5v4.2c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.2"/><path d="M21.5 9.5V15.5"/></svg><span class="tb-t">教育学背诵刷题</span></span><span class="tb-side r"><i></i></span></div></div>
+<button id="railBtn" onclick="var vb=document.getElementById('viewbar');vb.style.display=vb.style.display==='flex'?'none':'flex'" title="模块切换"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
+<div id="viewbar">
 <button class="vbtn on" data-v="recite" onclick="setView('recite')">📇 背诵</button>
 <button class="vbtn" data-v="notes" onclick="setView('notes')">📖 笔记</button>
 <button class="vbtn" data-v="quiz" onclick="setView('quiz')">✏️ 刷题</button>
-</div></div>
+</div>
 <div class="mod" id="m-recite" style="display:block"><div class="mwrap">
 <div class="statrow" id="recStats"></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 8px">
@@ -2661,15 +2677,15 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 <button class="tgh gb" data-g="view" onclick="panelGroup('view')">🔎 视图</button>
 <button class="tgh gb" data-g="file" onclick="panelGroup('file')">📁 文件</button>
 </div>
-<div id="tocPop"><div class="toct">📑 跳转目录</div><div id="tocList"></div></div>
 </div>
+<div id="tocPop"><div class="toct">📑 跳转目录</div><div id="tocList"></div></div>
 <button id="tocBtn" onclick="jzToc()" title="目录跳转"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button><button id="jzPen" onclick="panelToggle()" title="编辑工具"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></div>
 </div>
 
 <div class="mod" id="m-quiz"><div class="mwrap" id="quizWrap"></div></div>
 <script>
 /* ---------- 版本自检 ---------- */
-window.APP_VER='2026-12-15-0718';
+window.APP_VER='2026-12-15-1021';
 (function(){
  try{
   fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
@@ -3097,6 +3113,7 @@ window.setView=function(v){
   document.getElementById('m-recite').style.display=v==='recite'?'block':'none';
   document.getElementById('m-quiz').style.display=v==='quiz'?'block':'none';
   document.querySelectorAll('.vbtn').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
+ document.getElementById('viewbar').style.display='none';
   if(v==='recite')renderRec();
   if(v==='quiz')renderQuizHome();
   window.scrollTo(0,0);
@@ -3383,6 +3400,7 @@ window.panelToggle=function(){
  var open=w.style.display!=='flex';
  w.style.display=open?'flex':'none';
  a.style.display=open?'flex':'none';
+ if(open){var tp=document.getElementById('tocPop');if(tp)tp.style.display='none';}
  if(!open){document.getElementById('cardB').style.display='none';panelCur=null;}
  panelMark();
 };

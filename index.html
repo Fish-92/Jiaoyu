@@ -69,7 +69,7 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 
 #viewbar2removed{}
 .segwrap{display:flex;gap:2px;background:rgba(255,255,255,.72);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.85);border-radius:999px;box-shadow:0 4px 16px rgba(30,60,100,.14);padding:3px}
-.vbtn{border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.55);backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 4px rgba(30,60,100,.1);color:#41576b;border-radius:999px;padding:9px 13px;font-size:17px;cursor:pointer;white-space:nowrap;font-weight:600}
+.vbtn{border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.55);backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 4px rgba(30,60,100,.1);color:#41576b;border-radius:999px;padding:7px 8px;font-size:15px;cursor:pointer;white-space:nowrap;font-weight:600}
 .vbtn.on{background:rgba(43,93,138,.88);border-color:rgba(43,93,138,.9);color:#fff;font-weight:700;box-shadow:0 2px 6px rgba(43,93,138,.35)}
 #wbFrame{width:100%;border:none;display:block;background:#efeaff}
 #bigtitle{text-align:center;color:#2b5d8a;font-size:1.75em;margin:16px 0 4px}
@@ -230,7 +230,7 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 .tb-book{flex-shrink:0;display:block}
 .tb-mid{display:flex;align-items:center;gap:11px}
 .tb-dm{width:10px;height:10px;background:#2b5d8a;transform:rotate(45deg);border-radius:1.2px;opacity:1;flex-shrink:0}
-#viewbar{position:fixed;right:14px;top:calc(42% - 10px);z-index:95;display:flex;flex-direction:column;gap:5px;padding:8px;background:rgba(255,255,255,.45);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid rgba(255,255,255,.75);border-radius:22px;box-shadow:0 6px 20px rgba(30,60,100,.18)}
+#viewbar{position:fixed;right:16px;top:calc(42% - 10px);z-index:95;display:flex;flex-direction:column;gap:4px;padding:6px;background:rgba(255,255,255,.45);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid rgba(255,255,255,.75);border-radius:22px;box-shadow:0 6px 20px rgba(30,60,100,.18)}
 </style>
 <style>
 #ttsBtn{background:#fff}
@@ -250,6 +250,7 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 <div id="topbar"><div class="tb-line"><span class="tb-seg l"></span><span class="tb-mid"><span class="tb-dot"></span><span class="tb-dm"></span><svg class="tb-book" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2b5d8a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7.5 4.5 4 5v13.5c3.5-.5 6 0 8 1.5 2-1.5 4.5-2 8-1.5V5c-3.5-.5-6 0-8 1.5Z"/><path d="M12 6.5V20"/></svg><span class="tb-dm"></span><span class="tb-dot"></span></span><span class="tb-seg r"></span></div></div>
 <script>window.addEventListener('DOMContentLoaded',function(){var pg=window.panelGroup;if(!pg)return;var wrap=function(g){pg(g);setTimeout(function(){document.querySelectorAll('#cardBb button').forEach(function(b){var t=b.textContent;if(t.indexOf('朗读本节')>-1||t.indexOf('语速')>-1)b.remove();});},0);};window.panelGroup=wrap;});</script>
 <script>window.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('#viewbar .vbtn').forEach(function(b){var c=[...b.textContent.trim()];b.textContent=(c[1]==='\uFE0F'?c[0]+c[1]:c[0]);});});</script>
+
 <button id="railBtn" onclick="var vb=document.getElementById('viewbar');vb.style.display=vb.style.display==='flex'?'none':'flex'" title="模块切换"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
 <div id="viewbar">
 <button class="vbtn on" data-v="recite" onclick="setView('recite')">📇 背诵</button>

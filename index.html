@@ -217,21 +217,36 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 
 <style>#tooldock{position:fixed;right:16px;bottom:18px;z-index:99;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 #tooldock #jzPanel{position:absolute;right:0;bottom:112px;display:none}#tooldock>button{width:44px;height:44px;border-radius:50%;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;-webkit-appearance:none;appearance:none;box-sizing:border-box;background-clip:padding-box;overflow:hidden;border:2px solid #2b5d8a;box-shadow:0 2px 8px rgba(0,0,0,.22)}#tocBtn{background:#fff}#tocBtn svg{stroke:#2b5d8a}#jzPen{background:#2b5d8a}#jzPen svg{stroke:#fff}
-#topbar{display:flex;justify-content:center;padding:20px 14px 12px}
-.tb-pill{display:grid;grid-template-columns:40px auto 40px;column-gap:16px;align-items:center;width:fit-content;background:rgba(255,255,255,.5);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.9);border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 4px 18px rgba(30,60,100,.14);padding:12px 26px}
-.tb-mid{display:flex;align-items:center;gap:10px;justify-self:center}
-.tb-t{font-family:'Kaiti SC','STKaiti','KaiTi',serif;font-size:22px;font-weight:700;color:#2b5d8a;letter-spacing:3px}
-.tb-side{position:relative;width:40px;height:2px;border-radius:2px}
-.tb-side.l{background:linear-gradient(90deg,transparent,#2b5d8a)}
-.tb-side.r{background:linear-gradient(270deg,transparent,#2b5d8a)}
-.tb-side i{position:absolute;top:-2px;width:6px;height:6px;background:#2b5d8a;transform:rotate(45deg);border-radius:1px;opacity:.9}
-.tb-side.l i{left:0}
-.tb-side.r i{right:0}
+#topbar{padding:26px 22px 14px}
+.tb-line{display:flex;align-items:center;gap:13px}
+.tb-seg{flex:1;height:1.5px;border-radius:2px}
+.tb-seg.l{background:linear-gradient(90deg,transparent,rgba(43,93,138,.75))}
+.tb-seg.r{background:linear-gradient(270deg,transparent,rgba(43,93,138,.75))}
+.tb-dot{width:6px;height:6px;border-radius:50%;background:#2b5d8a;opacity:1;flex-shrink:0}
+.tb-orn{width:9px;height:9px;background:#2b5d8a;transform:rotate(45deg);border-radius:1.5px;opacity:.85;flex-shrink:0}
 #railBtn{position:fixed;right:12px;top:42%;z-index:96;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.88);background:rgba(255,255,255,.8);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);box-shadow:0 4px 14px rgba(30,60,100,.16);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 #railBtn svg{stroke:#2b5d8a}
+.tb-book{flex-shrink:0;display:block}
+.tb-mid{display:flex;align-items:center;gap:11px}
+.tb-dm{width:10px;height:10px;background:#2b5d8a;transform:rotate(45deg);border-radius:1.2px;opacity:1;flex-shrink:0}
 #viewbar{position:fixed;right:62px;top:calc(42% - 10px);z-index:95;display:none;flex-direction:column;gap:5px;padding:8px;background:rgba(255,255,255,.8);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:0 6px 20px rgba(30,60,100,.16)}
 </style>
-<div id="topbar"><div class="tb-pill"><span class="tb-side l"><i></i></span><span class="tb-mid"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="#2b5d8a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5L12 4.5l9.5 5L12 14.5z"/><path d="M6.5 11.5v4.2c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.2"/><path d="M21.5 9.5V15.5"/></svg><span class="tb-t">教育学背诵刷题</span></span><span class="tb-side r"><i></i></span></div></div>
+<style>
+#ttsBtn{background:#fff}
+#ttsBtn svg{stroke:#2b5d8a;fill:none}
+#ttsBtn.playing{background:#2b5d8a}
+#ttsBtn.playing svg{stroke:#fff}
+#ttsPanel{position:absolute;right:56px;bottom:112px;display:none;flex-direction:column;gap:8px;background:#fff;border:1px solid #d9e2ec;border-radius:14px;padding:10px 12px;box-shadow:0 4px 16px rgba(0,0,0,.18);width:210px}
+#ttsPanel .trow{display:flex;align-items:center;gap:8px;justify-content:center}
+#ttsPanel .tbtn{width:38px;height:38px;border-radius:50%;border:1.5px solid #2b5d8a;background:#fff;color:#2b5d8a;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+#ttsPanel .tbtn.main{width:46px;height:46px;background:#2b5d8a;color:#fff;font-size:17px}
+#ttsRate{flex:1;accent-color:#2b5d8a}
+#ttsRateV{font-size:12px;color:#41576b;min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+#ttsProg{font-size:12.5px;color:#41576b;font-variant-numeric:tabular-nums;flex:1;text-align:center}
+#ttsClose{width:26px;height:26px;border-radius:50%;border:1px solid #d9e2ec;background:#fff;color:#9aa7b3;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+</style>
+<div id="topbar"><div class="tb-line"><span class="tb-seg l"></span><span class="tb-mid"><span class="tb-dot"></span><span class="tb-dm"></span><svg class="tb-book" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2b5d8a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7.5 4.5 4 5v13.5c3.5-.5 6 0 8 1.5 2-1.5 4.5-2 8-1.5V5c-3.5-.5-6 0-8 1.5Z"/><path d="M12 6.5V20"/></svg><span class="tb-dm"></span><span class="tb-dot"></span></span><span class="tb-seg r"></span></div></div>
+<script>window.addEventListener('DOMContentLoaded',function(){var pg=window.panelGroup;if(!pg)return;var wrap=function(g){pg(g);setTimeout(function(){document.querySelectorAll('#cardBb button').forEach(function(b){var t=b.textContent;if(t.indexOf('朗读本节')>-1||t.indexOf('语速')>-1)b.remove();});},0);};window.panelGroup=wrap;});</script>
 <button id="railBtn" onclick="var vb=document.getElementById('viewbar');vb.style.display=vb.style.display==='flex'?'none':'flex'" title="模块切换"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
 <div id="viewbar">
 <button class="vbtn on" data-v="recite" onclick="setView('recite')">📇 背诵</button>
@@ -2679,13 +2694,18 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 </div>
 </div>
 <div id="tocPop"><div class="toct">📑 跳转目录</div><div id="tocList"></div></div>
-<button id="tocBtn" onclick="jzToc()" title="目录跳转"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button><button id="jzPen" onclick="panelToggle()" title="编辑工具"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></div>
+<button id="tocBtn" onclick="jzToc()" title="目录跳转"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button><div id="ttsPanel">
+<div class="trow"><button class="tbtn" onclick="ttsStep(-1)" title="上一条">⏮</button><button class="tbtn main" id="ttsPlayBtn" onclick="ttsPlayPause()" title="播放/暂停">▶</button><button class="tbtn" onclick="ttsStep(1)" title="下一条">⏭</button></div>
+<div class="trow"><input type="range" id="ttsRate" min="0.5" max="2" step="0.1" value="1" oninput="ttsRateChange()"><span id="ttsRateV">1.0x</span></div>
+<div class="trow"><span id="ttsProg">—</span><button id="ttsClose" onclick="ttsClose()" title="关闭">✕</button></div>
+</div>
+<button id="ttsBtn" onclick="ttsTogglePanel()" title="朗读本节"><svg viewBox="0 0 24 24" width="20" height="20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg></button><button id="jzPen" onclick="panelToggle()" title="编辑工具"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></div>
 </div>
 
 <div class="mod" id="m-quiz"><div class="mwrap" id="quizWrap"></div></div>
 <script>
 /* ---------- 版本自检 ---------- */
-window.APP_VER='2026-12-15-1021';
+window.APP_VER='2026-12-15-1050';
 (function(){
  try{
   fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
@@ -3417,6 +3437,20 @@ document.addEventListener('click',function(e){
   document.getElementById('cardB').style.display='none';
   panelCur=null;panelMark();
  }});
+
+/* ---------- 精简朗读 ---------- */
+var ttsItems=[],ttsIdx=0,ttsPlaying=false;
+function ttsCollect(){var root=document.getElementById('content');if(!root)return[];var els=root.querySelectorAll('h1,h2,h3,h4,h5,p,li');var arr=[];els.forEach(function(el){if(el.closest('details.map'))return;var t=(el.textContent||'').replace(/\s+/g,' ').trim();if(t)arr.push(t);});return arr;}
+function ttsVoice(){var vs=speechSynthesis.getVoices();return vs.find(function(v){return /zh|中文|Chinese/i.test(v.lang+v.name)})||vs[0];}
+function ttsProg(){document.getElementById('ttsProg').textContent=ttsItems.length?((ttsIdx+1)+' / '+ttsItems.length):'—';}
+function ttsSpeak(){if(ttsIdx>=ttsItems.length){ttsStop();return;}var u=new SpeechSynthesisUtterance(ttsItems[ttsIdx]);var v=ttsVoice();if(v)u.voice=v;u.lang='zh-CN';u.rate=parseFloat(document.getElementById('ttsRate').value);u.onend=function(){if(ttsPlaying){ttsIdx++;ttsProg();ttsSpeak();}};speechSynthesis.speak(u);}
+function ttsPlayPause(){var b=document.getElementById('ttsPlayBtn');if(ttsPlaying){ttsPlaying=false;speechSynthesis.cancel();b.textContent='▶';document.getElementById('ttsBtn').classList.remove('playing');}else{if(!ttsItems.length)ttsItems=ttsCollect();if(!ttsItems.length)return;ttsPlaying=true;b.textContent='⏸';document.getElementById('ttsBtn').classList.add('playing');ttsProg();ttsSpeak();}}
+function ttsStep(d){if(!ttsItems.length)ttsItems=ttsCollect();if(!ttsItems.length)return;ttsIdx=Math.min(Math.max(ttsIdx+d,0),ttsItems.length-1);ttsProg();if(ttsPlaying){speechSynthesis.cancel();ttsSpeak();}}
+function ttsRateChange(){var v=parseFloat(document.getElementById('ttsRate').value);document.getElementById('ttsRateV').textContent=v.toFixed(1)+'x';if(ttsPlaying){speechSynthesis.cancel();ttsSpeak();}}
+function ttsTogglePanel(){var p=document.getElementById('ttsPanel');p.style.display=p.style.display==='flex'?'none':'flex';}
+function ttsStop(){ttsPlaying=false;speechSynthesis.cancel();document.getElementById('ttsPlayBtn').textContent='▶';document.getElementById('ttsBtn').classList.remove('playing');}
+function ttsClose(){ttsStop();document.getElementById('ttsPanel').style.display='none';}
+['ttsTogglePanel','ttsPlayPause','ttsStep','ttsRateChange','ttsClose','ttsCollect','ttsProg','ttsSpeak','ttsStop','ttsVoice'].forEach(function(f){window[f]=eval(f);});
 
 /* ---------- 面板按钮状态 ---------- */
 function syncBtns(){

@@ -61,20 +61,20 @@ details.map img{width:100%;max-width:780px;display:block;margin:4px auto 10px;bo
 details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;}
 .qtag{color:#c0392b !important;font-weight:700;font-size:.82em;margin-left:6px;}
 #tooldock{position:fixed;right:16px;bottom:18px;z-index:99;display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
-#jzPanel{display:none;flex-direction:column;gap:6px;background:#fff;border:1px solid #d9e2ec;border-radius:12px;padding:8px;box-shadow:0 2px 10px rgba(0,0,0,.15);}
-#jzPanel button{border:1px solid #2b5d8a;border-radius:8px;background:#fff;color:#2b5d8a;font-size:15px;padding:6px 14px;cursor:pointer;white-space:nowrap;}
+#jzPanel{display:none;flex-direction:column;gap:6px;background:rgba(255,255,255,.32);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.65);border-radius:12px;padding:8px;box-shadow:0 4px 16px rgba(30,60,100,.16)}
+#jzPanel button{border:1px solid rgba(43,93,138,.45);border-radius:8px;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#2b5d8a;font-size:15px;padding:6px 14px;cursor:pointer;white-space:nowrap;}
 #jzPanel button.primary{background:#2b5d8a;color:#fff;}
 #jzStatus{font-size:12px;color:#41576b;text-align:center;min-height:14px;}
 
 #viewbar2removed{}
 .segwrap{display:flex;gap:2px;background:rgba(255,255,255,.72);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.85);border-radius:999px;box-shadow:0 4px 16px rgba(30,60,100,.14);padding:3px}
-.vbtn{border:none;background:transparent;color:#41576b;border-radius:999px;padding:7px 20px;font-size:14.5px;cursor:pointer;white-space:nowrap;font-weight:600}
-.vbtn.on{background:#2b5d8a;color:#fff;font-weight:700;box-shadow:0 2px 6px rgba(43,93,138,.35)}
+.vbtn{border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.55);backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 4px rgba(30,60,100,.1);color:#41576b;border-radius:999px;padding:9px 13px;font-size:17px;cursor:pointer;white-space:nowrap;font-weight:600}
+.vbtn.on{background:rgba(43,93,138,.88);border-color:rgba(43,93,138,.9);color:#fff;font-weight:700;box-shadow:0 2px 6px rgba(43,93,138,.35)}
 #wbFrame{width:100%;border:none;display:block;background:#efeaff}
 #bigtitle{text-align:center;color:#2b5d8a;font-size:1.75em;margin:16px 0 4px}
-#jzPanel{display:none;grid-template-columns:1fr 1fr;gap:6px;background:#fff;border:1px solid #d9e2ec;border-radius:12px;padding:8px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
-#jzPanel button{border:1px solid #2b5d8a;border-radius:8px;background:#fff;color:#2b5d8a;font-size:14px;padding:6px 8px;cursor:pointer;white-space:nowrap}
-#jzPanel button.primary{background:#2b5d8a;color:#fff}
+#jzPanel{display:none;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,.32);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.65);border-radius:12px;padding:8px;box-shadow:0 4px 16px rgba(30,60,100,.16)}
+#jzPanel button{border:1px solid rgba(43,93,138,.45);border-radius:8px;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#2b5d8a;font-size:14px;padding:6px 8px;cursor:pointer;white-space:nowrap}
+#jzPanel button.primary{background:rgba(43,93,138,.9);border-color:rgba(43,93,138,.9);color:#fff}
 #jzPanel button.on{background:#fdf1f0;border-color:#c0392b;color:#c0392b}
 #jzStatus{grid-column:1/3;font-size:12px;color:#41576b;text-align:center;min-height:14px}
 #pomo{position:fixed;left:16px;bottom:18px;z-index:99;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
@@ -163,7 +163,7 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 .mch .pct{margin-left:auto;color:#41576b;font-size:12px;font-weight:400}
 .mbody{padding:10px 14px;display:none}
 .mcard.open .mbody{display:block}
-.mbtn{border:1px solid #2b5d8a;background:#fff;color:#2b5d8a;border-radius:8px;padding:6px 14px;font-size:14px;cursor:pointer;white-space:nowrap}
+.mbtn{border:1px solid rgba(43,93,138,.4);background:rgba(255,255,255,.55);backdrop-filter:blur(10px) saturate(1.4);-webkit-backdrop-filter:blur(10px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 3px rgba(30,60,100,.08);color:#2b5d8a;border-radius:8px;padding:6px 14px;font-size:14px;cursor:pointer;white-space:nowrap}
 .mbtn.primary{background:#2b5d8a;color:#fff}
 .mbtn.warn{border-color:#c0392b;color:#c0392b}
 .statrow{display:flex;gap:10px;margin:12px 0}
@@ -224,12 +224,12 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 .tb-seg.r{background:linear-gradient(270deg,transparent,rgba(43,93,138,.75))}
 .tb-dot{width:6px;height:6px;border-radius:50%;background:#2b5d8a;opacity:1;flex-shrink:0}
 .tb-orn{width:9px;height:9px;background:#2b5d8a;transform:rotate(45deg);border-radius:1.5px;opacity:.85;flex-shrink:0}
-#railBtn{position:fixed;right:12px;top:42%;z-index:96;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.88);background:rgba(255,255,255,.8);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);box-shadow:0 4px 14px rgba(30,60,100,.16);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+#railBtn{display:none;position:fixed;right:12px;top:42%;z-index:96;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.88);background:rgba(255,255,255,.8);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);box-shadow:0 4px 14px rgba(30,60,100,.16);align-items:center;justify-content:center;cursor:pointer;padding:0}
 #railBtn svg{stroke:#2b5d8a}
 .tb-book{flex-shrink:0;display:block}
 .tb-mid{display:flex;align-items:center;gap:11px}
 .tb-dm{width:10px;height:10px;background:#2b5d8a;transform:rotate(45deg);border-radius:1.2px;opacity:1;flex-shrink:0}
-#viewbar{position:fixed;right:62px;top:calc(42% - 10px);z-index:95;display:none;flex-direction:column;gap:5px;padding:8px;background:rgba(255,255,255,.8);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:0 6px 20px rgba(30,60,100,.16)}
+#viewbar{position:fixed;right:14px;top:calc(42% - 10px);z-index:95;display:flex;flex-direction:column;gap:5px;padding:8px;background:rgba(255,255,255,.45);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid rgba(255,255,255,.75);border-radius:22px;box-shadow:0 6px 20px rgba(30,60,100,.18)}
 </style>
 <style>
 #ttsBtn{background:#fff}
@@ -241,17 +241,19 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 #ttsPanel .tbtn{width:38px;height:38px;border-radius:50%;border:1.5px solid #2b5d8a;background:#fff;color:#2b5d8a;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 #ttsPanel .tbtn.main{width:46px;height:46px;background:#2b5d8a;color:#fff;font-size:17px}
 #ttsRate{flex:1;accent-color:#2b5d8a}
+#ttsChap{flex:1;max-width:100%;font-size:13px;padding:6px 4px;border:1px solid #d9e2ec;border-radius:8px;color:#2b5d8a;background:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ttsRateV{font-size:12px;color:#41576b;min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
 #ttsProg{font-size:12.5px;color:#41576b;font-variant-numeric:tabular-nums;flex:1;text-align:center}
 #ttsClose{width:26px;height:26px;border-radius:50%;border:1px solid #d9e2ec;background:#fff;color:#9aa7b3;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 </style>
 <div id="topbar"><div class="tb-line"><span class="tb-seg l"></span><span class="tb-mid"><span class="tb-dot"></span><span class="tb-dm"></span><svg class="tb-book" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2b5d8a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7.5 4.5 4 5v13.5c3.5-.5 6 0 8 1.5 2-1.5 4.5-2 8-1.5V5c-3.5-.5-6 0-8 1.5Z"/><path d="M12 6.5V20"/></svg><span class="tb-dm"></span><span class="tb-dot"></span></span><span class="tb-seg r"></span></div></div>
 <script>window.addEventListener('DOMContentLoaded',function(){var pg=window.panelGroup;if(!pg)return;var wrap=function(g){pg(g);setTimeout(function(){document.querySelectorAll('#cardBb button').forEach(function(b){var t=b.textContent;if(t.indexOf('朗读本节')>-1||t.indexOf('语速')>-1)b.remove();});},0);};window.panelGroup=wrap;});</script>
+<script>window.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('#viewbar .vbtn').forEach(function(b){var c=[...b.textContent.trim()];b.textContent=(c[1]==='\uFE0F'?c[0]+c[1]:c[0]);});});</script>
 <button id="railBtn" onclick="var vb=document.getElementById('viewbar');vb.style.display=vb.style.display==='flex'?'none':'flex'" title="模块切换"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
 <div id="viewbar">
 <button class="vbtn on" data-v="recite" onclick="setView('recite')">📇 背诵</button>
 <button class="vbtn" data-v="notes" onclick="setView('notes')">📖 笔记</button>
-<button class="vbtn" data-v="quiz" onclick="setView('quiz')">✏️ 刷题</button>
+<button class="vbtn" data-v="quiz" onclick="setView('quiz')">✒️ 刷题</button>
 </div>
 <div class="mod" id="m-recite" style="display:block"><div class="mwrap">
 <div class="statrow" id="recStats"></div>
@@ -2696,6 +2698,7 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 <div id="tocPop"><div class="toct">📑 跳转目录</div><div id="tocList"></div></div>
 <button id="tocBtn" onclick="jzToc()" title="目录跳转"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button><div id="ttsPanel">
 <div class="trow"><button class="tbtn" onclick="ttsStep(-1)" title="上一条">⏮</button><button class="tbtn main" id="ttsPlayBtn" onclick="ttsPlayPause()" title="播放/暂停">▶</button><button class="tbtn" onclick="ttsStep(1)" title="下一条">⏭</button></div>
+<div class="trow"><select id="ttsChap" onchange="ttsJumpChap()"><option value="-1">☰ 跳转到章节…</option></select></div>
 <div class="trow"><input type="range" id="ttsRate" min="0.5" max="2" step="0.1" value="1" oninput="ttsRateChange()"><span id="ttsRateV">1.0x</span></div>
 <div class="trow"><span id="ttsProg">—</span><button id="ttsClose" onclick="ttsClose()" title="关闭">✕</button></div>
 </div>
@@ -3133,7 +3136,6 @@ window.setView=function(v){
   document.getElementById('m-recite').style.display=v==='recite'?'block':'none';
   document.getElementById('m-quiz').style.display=v==='quiz'?'block':'none';
   document.querySelectorAll('.vbtn').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
- document.getElementById('viewbar').style.display='none';
   if(v==='recite')renderRec();
   if(v==='quiz')renderQuizHome();
   window.scrollTo(0,0);
@@ -3447,10 +3449,12 @@ function ttsSpeak(){if(ttsIdx>=ttsItems.length){ttsStop();return;}var u=new Spee
 function ttsPlayPause(){var b=document.getElementById('ttsPlayBtn');if(ttsPlaying){ttsPlaying=false;speechSynthesis.cancel();b.textContent='▶';document.getElementById('ttsBtn').classList.remove('playing');}else{if(!ttsItems.length)ttsItems=ttsCollect();if(!ttsItems.length)return;ttsPlaying=true;b.textContent='⏸';document.getElementById('ttsBtn').classList.add('playing');ttsProg();ttsSpeak();}}
 function ttsStep(d){if(!ttsItems.length)ttsItems=ttsCollect();if(!ttsItems.length)return;ttsIdx=Math.min(Math.max(ttsIdx+d,0),ttsItems.length-1);ttsProg();if(ttsPlaying){speechSynthesis.cancel();ttsSpeak();}}
 function ttsRateChange(){var v=parseFloat(document.getElementById('ttsRate').value);document.getElementById('ttsRateV').textContent=v.toFixed(1)+'x';if(ttsPlaying){speechSynthesis.cancel();ttsSpeak();}}
-function ttsTogglePanel(){var p=document.getElementById('ttsPanel');p.style.display=p.style.display==='flex'?'none':'flex';}
+function ttsTogglePanel(){var p=document.getElementById('ttsPanel');var open=p.style.display==='flex';p.style.display=open?'none':'flex';if(!open)ttsBuildChaps();}
+function ttsBuildChaps(){var sel=document.getElementById('ttsChap');if(sel.options.length>1)return;if(!ttsItems.length)ttsItems=ttsCollect();document.querySelectorAll('#content h1,#content h2').forEach(function(el){if(el.closest('details.map'))return;var t=(el.textContent||'').replace(/\s+/g,' ').trim();if(!t)return;var idx=ttsItems.indexOf(t);if(idx<0)return;var o=document.createElement('option');o.value=idx;o.textContent=t;sel.appendChild(o);});}
+function ttsJumpChap(){var v=parseInt(document.getElementById('ttsChap').value);if(isNaN(v)||v<0)return;ttsIdx=v;ttsProg();if(!ttsPlaying)ttsPlayPause();else{speechSynthesis.cancel();ttsSpeak();}}
 function ttsStop(){ttsPlaying=false;speechSynthesis.cancel();document.getElementById('ttsPlayBtn').textContent='▶';document.getElementById('ttsBtn').classList.remove('playing');}
 function ttsClose(){ttsStop();document.getElementById('ttsPanel').style.display='none';}
-['ttsTogglePanel','ttsPlayPause','ttsStep','ttsRateChange','ttsClose','ttsCollect','ttsProg','ttsSpeak','ttsStop','ttsVoice'].forEach(function(f){window[f]=eval(f);});
+['ttsTogglePanel','ttsPlayPause','ttsStep','ttsRateChange','ttsClose','ttsCollect','ttsProg','ttsSpeak','ttsStop','ttsVoice','ttsBuildChaps','ttsJumpChap'].forEach(function(f){window[f]=eval(f);});
 
 /* ---------- 面板按钮状态 ---------- */
 function syncBtns(){

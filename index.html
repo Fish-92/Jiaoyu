@@ -66,9 +66,10 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 #jzPanel button.primary{background:#2b5d8a;color:#fff;}
 #jzStatus{font-size:12px;color:#41576b;text-align:center;min-height:14px;}
 
-#viewbar{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid #d9e2ec;display:flex;gap:10px;justify-content:center;padding:6px}
-.vbtn{border:1px solid #2b5d8a;background:#fff;color:#2b5d8a;border-radius:999px;padding:5px 18px;font-size:14px;cursor:pointer;white-space:nowrap}
-.vbtn.on{background:#2b5d8a;color:#fff;font-weight:700}
+#viewbar{position:sticky;top:8px;z-index:60;display:flex;justify-content:center;padding:4px}
+.segwrap{display:flex;gap:2px;background:rgba(255,255,255,.72);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.85);border-radius:999px;box-shadow:0 4px 16px rgba(30,60,100,.14);padding:3px}
+.vbtn{border:none;background:transparent;color:#41576b;border-radius:999px;padding:7px 20px;font-size:14.5px;cursor:pointer;white-space:nowrap;font-weight:600}
+.vbtn.on{background:#2b5d8a;color:#fff;font-weight:700;box-shadow:0 2px 6px rgba(43,93,138,.35)}
 #wbFrame{width:100%;border:none;display:block;background:#efeaff}
 #bigtitle{text-align:center;color:#2b5d8a;font-size:1.75em;margin:16px 0 4px}
 #jzPanel{display:none;grid-template-columns:1fr 1fr;gap:6px;background:#fff;border:1px solid #d9e2ec;border-radius:12px;padding:8px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
@@ -95,7 +96,7 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 .tocit{padding:7px 12px;font-size:14px;cursor:pointer;border-top:1px solid #eef2f6}
 .tocit:hover{background:#f0f5fa}
 .tocch{font-weight:700;color:#2b5d8a}
-.tgh.t3{background:#eef4fb;border:1px solid #dbe7f3;color:#2b5d8a;font-size:10.5px;padding:7px 9px;border-radius:9px;box-shadow:none;width:100%;box-sizing:border-box;justify-content:center}
+.tgh.t3{background:#eef4fb;border:1px solid #dbe7f3;color:#2b5d8a;font-size:12.5px;padding:10px 12px;border-radius:11px;box-shadow:none;width:100%;box-sizing:border-box;justify-content:center;gap:6px}
 .tgh.t3.on,.tgh.t3:active{background:#dbe7f3}
 #cardB{background:#fff}
 </style>
@@ -205,8 +206,8 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 <body>
 <style>
 .tcard{background:rgba(255,255,255,.62);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.85);border-radius:20px;box-shadow:0 8px 28px rgba(30,60,100,.18);padding:10px;display:none;z-index:5}
-.tgh{display:flex;flex-direction:row;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 3px rgba(30,60,100,.08);color:#2b5d8a;font-weight:700;font-size:11px;padding:7px 13px;border-radius:12px;cursor:pointer;white-space:nowrap;width:auto}
-.tgh .gi{font-size:21px;line-height:1}
+.tgh{display:flex;flex-direction:row;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 3px rgba(30,60,100,.08);color:#2b5d8a;font-weight:700;font-size:13px;padding:10px 16px;border-radius:13px;cursor:pointer;white-space:nowrap;width:auto}
+.tgh .gi{font-size:16px;line-height:1}
 .tgh.on{background:#2b5d8a;border-color:#2b5d8a;color:#fff}
 .tcap{grid-column:1/3;font-size:9.5px;color:#7a8aa0;text-align:center;line-height:13px;margin-bottom:2px;font-weight:600}
 .tpb{display:flex;align-items:center;justify-content:center;width:100%;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 3px rgba(30,60,100,.08);color:#2b5d8a;font-weight:700;font-size:10.5px;padding:8px 2px;border-radius:11px;cursor:pointer}
@@ -216,7 +217,11 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 
 <style>#tooldock{position:fixed;right:16px;bottom:18px;z-index:99;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 #tooldock #jzPanel{position:absolute;right:0;bottom:112px;display:none}#tooldock>button{width:44px;height:44px;border-radius:50%;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;-webkit-appearance:none;appearance:none;box-sizing:border-box;background-clip:padding-box;overflow:hidden;border:2px solid #2b5d8a;box-shadow:0 2px 8px rgba(0,0,0,.22)}#tocBtn{background:#fff}#tocBtn svg{stroke:#2b5d8a}#jzPen{background:#2b5d8a}#jzPen svg{stroke:#fff}</style>
-<div id="viewbar"><button class="vbtn on" data-v="recite" onclick="setView('recite')">📇 背诵</button><button class="vbtn" data-v="notes" onclick="setView('notes')">📖 笔记</button><button class="vbtn" data-v="quiz" onclick="setView('quiz')">✏️ 刷题</button></div>
+<div id="viewbar"><div class="segwrap">
+<button class="vbtn on" data-v="recite" onclick="setView('recite')">📇 背诵</button>
+<button class="vbtn" data-v="notes" onclick="setView('notes')">📖 笔记</button>
+<button class="vbtn" data-v="quiz" onclick="setView('quiz')">✏️ 刷题</button>
+</div></div>
 <div class="mod" id="m-recite" style="display:block"><div class="mwrap">
 <div class="statrow" id="recStats"></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 8px">
@@ -3367,10 +3372,10 @@ window.jzSetMark=function(id,color){
 
 /* ---------- 双卡面板 ---------- */
 var PANEL_DEFS={
- edit:{t:'✏️ 编辑',items:[['🅱 加粗','jzBold()'],['编辑模式','jzEdit()']]},
- rec:{t:'背诵',items:[['🕳','挖空','jzCloze()'],['❓','逐个挖','jzSolo()'],['📻','朗读本节','jzRead()'],['⏩','语速1','jzRate()'],['🔊','声音','pomoVoicePop()']]},
- view:{t:'🔎 视图',items:[['Ａ− 缩小','jzFont(-1)'],['Ａ＋ 放大','jzFont(1)']]},
- file:{t:'📁 文件',items:[['💾 保存','jzSave(true)'],['⬇ 导出','jzExport()']]}
+ edit:{items:[['🅱','加粗','jzBold()'],['✏️','编辑模式','jzEdit()']]},
+ rec:{items:[['🕳','挖空','jzCloze()'],['❓','逐个挖','jzSolo()'],['📻','朗读本节','jzRead()'],['⏩','语速1','jzRate()'],['🔊','声音','pomoVoicePop()']]},
+ view:{items:[['Ａ−','缩小','jzFont(-1)'],['Ａ＋','放大','jzFont(1)']]},
+ file:{items:[['💾','保存','jzSave(true)'],['⬇','导出','jzExport()']]}
 };
 var panelCur=null;
 function panelMark(){document.querySelectorAll('#cardA .tgh').forEach(function(b){b.classList.toggle('on',b.dataset.g===panelCur);});}
@@ -3541,10 +3546,13 @@ window.pomoVoiceSet=function(uri){VOICE_URI=uri;try{localStorage.setItem('jz_pom
 window.pomoVoicePop=function(){
  var p=document.getElementById('voicePop');
  if(p.style.display==='block'){p.style.display='none';return;}
+ setTimeout(function(){try{speechSynthesis.getVoices();}catch(e){}},50);
+ setTimeout(function(){try{speechSynthesis.getVoices();}catch(e){}},600);
  var list=document.getElementById('voiceList');
  var vs=[];try{vs=speechSynthesis.getVoices();}catch(e){}
- var zh=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf('zh')===0;});
- var h='<div class="popi" data-v=""><b>默认声音</b>'+(VOICE_URI===''?'<span style="color:#2fa84f">✓</span>':'')+'</div>';
+ var _seen={};
+ var zh=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf('zh')===0;}).filter(function(v){if(_seen[v.name])return false;_seen[v.name]=1;return true;});
+ var h='<div class="popi" data-v=""><b>月 · 跟随系统默认</b>'+(VOICE_URI===''?'<span style="color:#2fa84f">✓</span>':'')+'</div>';
  zh.forEach(function(v){h+='<div class="popi" data-v="'+v.voiceURI+'"><b>'+v.name+'</b>'+(VOICE_URI===v.voiceURI?'<span style="color:#2fa84f">✓</span>':'')+'</div>';});
  list.innerHTML=h||'<div class="popi"><b>未找到中文声音</b></div>';
  list.querySelectorAll('.popi').forEach(function(el){el.onclick=function(){pomoVoiceSet(el.dataset.v);window.pomoVoicePop();};});

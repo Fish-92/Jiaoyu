@@ -92,7 +92,7 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 
 #notesView .toc>summary{font-size:1.3em}
 
-#tocPop{display:none;position:fixed;right:16px;bottom:128px;width:236px;max-height:52vh;overflow:auto;background:#fff;border:1px solid #d9e2ec;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.18);z-index:98}
+#tocPop{display:none;position:fixed;right:16px;bottom:178px;width:236px;max-height:52vh;overflow:auto;background:#fff;border:1px solid #d9e2ec;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.18);z-index:98}
 #tocPop .toct{padding:9px 12px;font-size:13px;font-weight:700;color:#2b5d8a;border-bottom:1px solid #d9e2ec;position:sticky;top:0;background:#fff}
 .tocit{padding:7px 12px;font-size:14px;cursor:pointer;border-top:1px solid #eef2f6}
 .tocit:hover{background:#f0f5fa}
@@ -111,6 +111,31 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 #pomoRow.pp-rest{background:rgba(63,157,76,.14);border-color:rgba(63,157,76,.75)}
 #pomoRow.pp-rest #pomoBtn2,#pomoRow.pp-rest .pmb{color:#2e7d36}
 #pomoRow.pp-rest .sep{background:rgba(63,157,76,.35)}
+.pp-rest .tom{border-color:#bfe6cd}
+.pp-rest .tom{background:rgba(255,255,255,.55)}
+.pp-rest .tom.on{background:#eafaf0}
+.pp-rest .tom .n{color:#7fae8d}
+.pp-rest .tom.on{border-color:#2fa84f;background:#fff}
+.pp-rest .tom.on .n{color:#2e7d36;font-weight:700}
+.pp-rest .sliders{border-color:#bfe6cd;color:#2e7d36}
+.pp-rest .pp-edit input{border-color:#bfe6cd;color:#2e7d36}
+.pp-rest .savebtn{background:#2fa84f}
+.pp-card.pp-rest #ppLog{border-color:#d8eee2}
+.pp-card.pp-rest .pp-modes{border-color:#d8eee2}
+.pp-card.pp-rest .pp-stat{border-color:#cfe9d6}
+.pp-card.pp-rest .pp-stat .v{color:#2e7d36}
+.pp-card.pp-rest .pp-stat .l{color:#7fae8d}
+.pp-card.pp-rest .pp-tip{color:#7fae8d}
+.pp-card.pp-rest .pp-x{border-color:#bfe6cd;color:#2e7d36}
+.pp-card.pp-rest .pp-sec{border-color:#bfe6cd;color:#2e7d36}
+.pp-card.pp-rest .pp-sec div.on{background:#2e7d36}
+.pp-card.pp-rest #ppLog .lg{border-color:#e2f2e7;background:#fff}
+.pp-card.pp-rest #ppLog .lg b{color:#3f9d5c}
+.pp-card.pp-rest #ppLog .lg .tm{color:#8fb89d}
+.pp-card.pp-rest .pp-edit{color:#5f9270}
+.pp-card.pp-rest .pp-edit input{border-color:#bfe6cd;color:#2e7d36}
+.pp-card.pp-rest .savebtn{background:#2fa84f}
+.pp-card.pp-rest #ppSub{color:#7fae8d}
 #pomoRow.pp-rest .pmb:active{background:rgba(63,157,76,.18)}
 #pomoPage{display:none;position:fixed;inset:0;background:rgba(40,18,12,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:200;align-items:center;justify-content:center;padding:16px}
 .pp-card{background:#fff8f3;border-radius:22px;max-width:380px;width:100%;max-height:94vh;overflow:auto;padding:18px 20px 22px;box-shadow:0 12px 44px rgba(0,0,0,.35)}
@@ -154,6 +179,22 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 .pp-rest #ppBig{color:#2e7d36}
 .pp-rest .pp-main{background:#2fa84f;box-shadow:0 4px 14px rgba(47,168,79,.4)}
 .pp-rest #ppDots{filter:grayscale(1);opacity:.5}
+.pp-card.pp-rest{background:linear-gradient(180deg,#f4fbf6,#e9f7ee);border:1px solid #cfe9d6}
+.pp-rest .pp-x{border-color:#bfe6cd;color:#2e7d36}
+.pp-rest .pp-tip{color:#7fae8d}
+.pp-rest .pp-sec{border-color:#bfe6cd;color:#2e7d36}
+.pp-rest .pp-stat{border-color:#d8efe0;background:#fff}
+.pp-rest .pp-stat .v{color:#2e7d36}
+.pp-rest .pp-stat .l{color:#7fae8d}
+.pp-rest .lg{border-color:#e2f2e7;background:#fff}
+.pp-rest .lg b{color:#3f9d5c}
+.pp-rest .lg .tm{color:#8fb89d}
+.pp-rest .pp-edit{color:#5f9270}
+.pp-rest #ppSub{color:#7fae8d}
+.pp-rest .pp-ringwrap circle:first-of-type{stroke:#e2f2e7}
+.pp-rest .pp-chip{background:#dff3e5;border-color:#bfe6cd;color:#2e7d36}
+#pomoRow.pp-rest .pmb{color:#2e7d36}
+#pomoRow.pp-rest .sep{background:rgba(46,125,54,.35)}
 </style>
 </head>
 <style>
@@ -237,7 +278,7 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 #ttsBtn svg{stroke:#2b5d8a;fill:none}
 #ttsBtn.playing{background:#2b5d8a}
 #ttsBtn.playing svg{stroke:#fff}
-#ttsPanel{position:absolute;right:56px;bottom:112px;display:none;flex-direction:column;gap:8px;background:#fff;border:1px solid #d9e2ec;border-radius:14px;padding:10px 12px;box-shadow:0 4px 16px rgba(0,0,0,.18);width:210px}
+#ttsPanel{position:absolute;right:0;bottom:160px;display:none;flex-direction:column;gap:8px;background:#fff;border:1px solid #d9e2ec;border-radius:14px;padding:10px 12px;box-shadow:0 4px 16px rgba(0,0,0,.18);width:210px}
 #ttsPanel .trow{display:flex;align-items:center;gap:8px;justify-content:center}
 #ttsPanel .tbtn{width:38px;height:38px;border-radius:50%;border:1.5px solid #2b5d8a;background:#fff;color:#2b5d8a;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 #ttsPanel .tbtn.main{width:46px;height:46px;background:#2b5d8a;color:#fff;font-size:17px}
@@ -2690,7 +2731,7 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 
 </main>
 
-<div id="tooldock"><div id="cardWrap" style="position:absolute;right:0;bottom:112px;display:none;gap:3px;align-items:flex-end">
+<div id="tooldock"><div id="cardWrap" style="position:absolute;right:0;bottom:52px;display:none;gap:3px;align-items:flex-end">
 <div id="cardB" class="tcard" style="display:none"><div id="cardBb" style="display:flex;flex-direction:column;gap:5px"></div></div>
 <div id="cardA" class="tcard" style="display:none;flex-direction:column;gap:5px">
 <button class="tgh gb" data-g="edit" onclick="panelGroup('edit')">✏️ 编辑</button>
@@ -3084,7 +3125,7 @@ renderRec();renderQuizHome();
 </script>
 <div id="pomo">
 <div id="pomoRow">
-<button id="pomoBtn2" onclick="pomoToggle()">🍅 <span id="pomoTime">25:00</span></button>
+<button id="pomoBtn2" onclick="pomoToggle()"><span id="pomoIco">🍅</span> <span id="pomoTime">25:00</span></button>
 <span class="sep"></span>
 <button class="pmb" onclick="pomoStart()" title="开始"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg></button>
 <button class="pmb" onclick="pomoPause()" title="暂停"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
@@ -3111,9 +3152,9 @@ renderRec();renderQuizHome();
 <div id="ppLog"></div>
 <div class="pp-modes">
 <div class="toms">
-<div class="tom on" id="tom0" onclick="pomoModeSel(0)"><span class="e">🍅</span><span class="n" id="tom0n">原始 25/5</span></div>
-<div class="tom" id="tom1" onclick="pomoModeSel(1)"><span class="e">🍅</span><span class="n" id="tom1n">未设置</span></div>
-<div class="tom" id="tom2" onclick="pomoModeSel(2)"><span class="e">🍅</span><span class="n" id="tom2n">未设置</span></div>
+<div class="tom on" id="tom0" onclick="pomoModeSel(0)"><span class="e">🍙</span><span class="n" id="tom0n">原始 25/5</span></div>
+<div class="tom" id="tom1" onclick="pomoModeSel(1)"><span class="e">🍙</span><span class="n" id="tom1n">未设置</span></div>
+<div class="tom" id="tom2" onclick="pomoModeSel(2)"><span class="e">🍙</span><span class="n" id="tom2n">未设置</span></div>
 </div>
 <button class="sliders" onclick="pomoEditToggle()" title="调节时长"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2" fill="#fff"/><line x1="4" y1="16" x2="20" y2="16"/><circle cx="15" cy="16" r="2.2" fill="#fff"/></svg></button>
 </div>
@@ -3426,6 +3467,7 @@ window.panelToggle=function(){
  var open=w.style.display!=='flex';
  w.style.display=open?'flex':'none';
  a.style.display=open?'flex':'none';
+ if(open){var tp=document.getElementById('ttsPanel');if(tp)tp.style.display='none';}
  if(open){var tp=document.getElementById('tocPop');if(tp)tp.style.display='none';}
  if(!open){document.getElementById('cardB').style.display='none';panelCur=null;}
  panelMark();
@@ -3453,7 +3495,7 @@ function ttsSpeak(){if(ttsIdx>=ttsItems.length){ttsStop();return;}var u=new Spee
 function ttsPlayPause(){var b=document.getElementById('ttsPlayBtn');if(ttsPlaying){ttsPlaying=false;speechSynthesis.cancel();document.getElementById('ttsPlayIco').innerHTML='<path d="M8 5.5v13a1 1 0 0 0 1.5.9l11-6.5a1 1 0 0 0 0-1.7l-11-6.5A1 1 0 0 0 8 5.5z"/>';document.getElementById('ttsBtn').classList.remove('playing');}else{if(!ttsItems.length)ttsItems=ttsCollect();if(!ttsItems.length)return;ttsPlaying=true;document.getElementById('ttsPlayIco').innerHTML='<path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/>';document.getElementById('ttsBtn').classList.add('playing');ttsProg();ttsSpeak();}}
 function ttsStep(d){if(!ttsItems.length)ttsItems=ttsCollect();if(!ttsItems.length)return;ttsIdx=Math.min(Math.max(ttsIdx+d,0),ttsItems.length-1);ttsProg();if(ttsPlaying){speechSynthesis.cancel();ttsSpeak();}}
 function ttsRateChange(){var v=parseFloat(document.getElementById('ttsRate').value);document.getElementById('ttsRateV').textContent=v.toFixed(1)+'x';if(ttsPlaying){speechSynthesis.cancel();ttsSpeak();}}
-function ttsTogglePanel(){var p=document.getElementById('ttsPanel');var open=p.style.display==='flex';p.style.display=open?'none':'flex';if(!open)ttsBuildChaps();}
+function ttsTogglePanel(){var p=document.getElementById('ttsPanel');var open=p.style.display==='flex';p.style.display=open?'none':'flex';if(!open){ttsBuildChaps();var cw=document.getElementById('cardWrap');if(cw){cw.style.display='none';var ca=document.getElementById('cardA');if(ca)ca.style.display='none';}}}
 function ttsBuildChaps(){var sel=document.getElementById('ttsChap');if(sel.dataset.built)return;sel.dataset.built=1;if(!ttsItems.length)ttsItems=ttsCollect();var g=null;document.querySelectorAll('#content h1,#content h2').forEach(function(el){if(el.closest('details.map'))return;var t=(el.textContent||'').replace(/\s+/g,' ').trim();if(!t)return;var idx=ttsItems.indexOf(t);if(idx<0)return;var o=document.createElement('option');o.value=idx;if(el.tagName==='H1'){g=document.createElement('optgroup');g.label=t;sel.appendChild(g);o.textContent='\u25B6 \u672C\u7AE0\u5F00\u5934';}else{o.textContent=t;}(g||sel).appendChild(o);});}
 function ttsJumpChap(){var v=parseInt(document.getElementById('ttsChap').value);if(isNaN(v)||v<0)return;ttsIdx=v;ttsProg();if(!ttsPlaying)ttsPlayPause();else{speechSynthesis.cancel();ttsSpeak();}}
 function ttsStop(){ttsPlaying=false;speechSynthesis.cancel();document.getElementById('ttsPlayIco').innerHTML='<path d="M8 5.5v13a1 1 0 0 0 1.5.9l11-6.5a1 1 0 0 0 0-1.7l-11-6.5A1 1 0 0 0 8 5.5z"/>';document.getElementById('ttsBtn').classList.remove('playing');}
@@ -3491,6 +3533,7 @@ var PSET_SLOTS=[{w:25,r:5,l:15},{w:0,r:0,l:0},{w:0,r:0,l:0}];
 try{var _s=JSON.parse(localStorage.getItem('jz_pomo_set')||'null');
  if(_s&&_s.slots){PSET_SLOTS=_s.slots;if(typeof _s.idx==='number')PSET_IDX=_s.idx;PSET=PSET_SLOTS[PSET_IDX]||PSET_SLOTS[0];}}catch(e){}
 var pomo={mode:'w',left:PSET.w*60,cyc:0,run:false,tm:null,work:0,rtotal:PSET.r*60};
+window.pomo=pomo;window.pomoDraw=pomoDraw;
 try{var _p=JSON.parse(localStorage.getItem('jz_pomo')||'null');if(_p){if(_p.mode)pomo.mode=_p.mode;if(_p.left)pomo.left=_p.left;if(_p.cyc)pomo.cyc=_p.cyc;if(_p.work)pomo.work=_p.work;if(_p.rtotal)pomo.rtotal=_p.rtotal;}}catch(e){}
 var PLOG=[];
 try{var _pl=JSON.parse(localStorage.getItem('jz_pomo_log')||'[]');if(_pl)PLOG=_pl;}catch(e){}
@@ -3552,17 +3595,20 @@ function pomoModeSave(){
 }
 function pomoDraw(){
  var m=Math.floor(pomo.left/60),s=pomo.left%60;
- var tt=(pomo.mode==='w'?'':'☕')+m+':'+('0'+s).slice(-2);
+ var tt=m+':'+('0'+s).slice(-2);
  var bt=document.getElementById('pomoTime');if(bt)bt.textContent=tt;
  var bg=document.getElementById('ppBig');if(bg)bg.textContent=tt;
  var md=document.getElementById('ppChip');if(md)md.textContent=pomo.mode==='w'?'🍅 专注中':'☕ 休息中';
+ var tm=document.querySelector('.tomtop');if(tm)tm.textContent=pomo.mode==='r'?'☕':'🍅';
+ var pi=document.getElementById('pomoIco');if(pi)pi.textContent=pomo.mode==='r'?'☕':'🍅';
  var sb=document.getElementById('ppSub');if(sb)sb.textContent=pomo.mode==='w'?('第 '+(pomo.cyc%4+1)+'/4 个番茄'):('休息 '+Math.ceil(pomo.rtotal/60)+' 分钟');
  var C=478,ring=document.getElementById('ppRing');
  if(ring)ring.style.strokeDashoffset=String(C*(1-Math.max(0,pomo.left)/pomoTotal(pomo.mode)));
  var card=document.getElementById('ppCard');if(card)card.classList.toggle('pp-rest',pomo.mode==='r');
  var row=document.getElementById('pomoRow');if(row)row.classList.toggle('pp-rest',pomo.mode==='r');
  var tip=document.getElementById('ppTip');if(tip)tip.textContent=pomo.mode==='r'?TIPS[pomo.cyc%TIPS.length]:'';
- var dots=document.getElementById('ppDots');if(dots)dots.innerHTML='<span style="color:#c0392b">●</span>'.repeat(pomo.cyc%4)+'<span style="color:#ecc9c2">●</span>'.repeat(4-pomo.cyc%4);
+
+ var dots=document.getElementById('ppDots');if(dots){var dc=pomo.mode==='r'?'#2fa84f':'#c0392b',dl=pomo.mode==='r'?'#cfe9d6':'#ecc9d6';dots.textContent='';var di=0;function addDot(col){var sp=document.createElement('span');sp.style.color=col;sp.textContent='●';dots.appendChild(sp);}for(di=0;di<pomo.cyc%4;di++)addDot(dc);for(di=0;di<4-pomo.cyc%4;di++)addDot(dl);}
  var main=document.getElementById('ppMain');if(main)main.innerHTML=pomo.run?SVG_PAUSE:SVG_PLAY;
  var c1=document.getElementById('ppCnt');if(c1)c1.textContent=PLOG.filter(function(x){return x.type==='focus'&&pomoDayStr(x.ts)===pomoDay();}).length;
  var c2=document.getElementById('ppToday');if(c2)c2.textContent=fmtSec(pomoDaySec()+pomo.work);

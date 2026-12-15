@@ -2914,12 +2914,15 @@ document.addEventListener('click',function(e){
 });
 function backupAll(){
  try{
-  var data={v:3,recite:R,quiz:(typeof QS!=='undefined'?QS:null),marks:localStorage.getItem('jz_nb_all_marks')||'{}'};
+  var data={v:4,recite:R,quiz:(typeof QS!=='undefined'?QS:null),marks:localStorage.getItem('jz_nb_all_marks')||'{}',
+  pomo:localStorage.getItem('jz_pomo'),pomo_log:localStorage.getItem('jz_pomo_log'),
+  pomo_set:localStorage.getItem('jz_pomo_set'),pomo_voice:localStorage.getItem('jz_pomo_voice'),
+  notes:localStorage.getItem('jz_nb_all')};
   var blob=new Blob([JSON.stringify(data)],{type:'application/json'});
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download='教综备份-'+rToday()+'.json';document.body.appendChild(a);a.click();
+  a.download='教综备份.json';document.body.appendChild(a);a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
-  rSay('备份已下载（含背诵+刷题+标记）');
+  rSay('备份已下载（背诵+刷题+标记+番茄+笔记 全量）');
  }catch(e){rSay('备份失败');}
 }
 function importAll(inp){
@@ -2932,6 +2935,11 @@ function importAll(inp){
    localStorage.setItem('jz_recite_v2',JSON.stringify(d.recite));
    if(d.quiz)localStorage.setItem('jz_quiz_v1',JSON.stringify(d.quiz));
    if(d.marks)localStorage.setItem('jz_nb_all_marks',d.marks);
+   if(d.pomo)localStorage.setItem('jz_pomo',d.pomo);
+   if(d.pomo_log)localStorage.setItem('jz_pomo_log',d.pomo_log);
+   if(d.pomo_set)localStorage.setItem('jz_pomo_set',d.pomo_set);
+   if(d.pomo_voice)localStorage.setItem('jz_pomo_voice',d.pomo_voice);
+   if(d.notes)localStorage.setItem('jz_nb_all',d.notes);
    rSay('导入成功，即将刷新…');setTimeout(function(){location.reload();},800);
   }catch(e){rSay('导入失败：'+e.message);}
  };
@@ -3603,6 +3611,7 @@ function pomoDraw(){
  var md=document.getElementById('ppChip');if(md)md.textContent=pomo.mode==='w'?'🍅 专注中':'☕ 休息中';
  var tm=document.querySelector('.tomtop');if(tm)tm.textContent=pomo.mode==='r'?'☕':'🍅';
  var pi=document.getElementById('pomoIco');if(pi)pi.textContent=pomo.mode==='r'?'☕':'🍅';
+ document.querySelectorAll('#pomoPage .tom .e').forEach(function(e){e.textContent=pomo.mode==='r'?'🍙':'🍅';});
  var sb=document.getElementById('ppSub');if(sb)sb.textContent=pomo.mode==='w'?('第 '+(pomo.cyc%4+1)+'/4 个番茄'):('休息 '+Math.ceil(pomo.rtotal/60)+' 分钟');
  var C=478,ring=document.getElementById('ppRing');
  if(ring)ring.style.strokeDashoffset=String(C*(1-Math.max(0,pomo.left)/pomoTotal(pomo.mode)));

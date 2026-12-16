@@ -2757,14 +2757,14 @@ body.jz-editing::after{content:'✏️ 编辑模式开启中 · 再点「✅ 编
 <div class="mod" id="m-quiz"><div class="mwrap" id="quizWrap"></div></div>
 <script>
 /* ---------- 版本自检 ---------- */
-window.APP_VER='2026-12-15-1050';
+window.APP_VER='2026-12-16-2246';
 (function(){
  try{
   fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
    var m=t.match(/APP_VER='([0-9-]+)'/);
    if(m&&m[1]&&m[1]!==window.APP_VER){
     var b=document.createElement('div');
-    b.innerHTML='发现新版本（你正在用旧文件）<br><b>请长按主屏幕图标移除，再从 Safari 重新「添加到主屏幕」</b>';
+    b.innerHTML='发现新版本<br><b>把 App 从后台划掉、重新打开即可（不要删图标！删图标会清空数据）</b>';
     b.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:500;background:#c0392b;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.3);max-width:86vw';
     document.body.appendChild(b);
    }
@@ -3149,8 +3149,12 @@ function qSubmit(){
   if(!ok)wrongIdx=null;
  }
  if(ok){fd.innerHTML='<b style="color:#2fa84f">✓ 回答正确</b>';qGrade(true,true,[]);}
- else if(wrongIdx){var hint=wrongIdx.map(function(i){return '第'+(i+1)+'空';}).join('、');
-  fd.innerHTML='<b style="color:#c0392b">✗ 错在'+hint+'</b>　正确答案：<b>'+String(q.a).replace(/</g,'&lt;')+'</b>　<span style="color:#9aa7b3;font-size:12px">已按空收进错题本</span>';qGrade(false,true,wrongIdx);}
+ else if(wrongIdx){
+  var ansHtml=String(q.a).split(/[；;]/).map(function(x,i){
+   var s=String(x).replace(/</g,'&lt;');
+   return wrongIdx.indexOf(i)>=0?'<b style="color:#c0392b">'+s+'✗</b>':'<span style="color:#2fa84f">'+s+'</span>';
+  }).join('；');
+  fd.innerHTML='<b style="color:#c0392b">✗ 没全对</b>　正确答案：'+ansHtml+'　<span style="color:#9aa7b3;font-size:12px">标红＝你答错的空</span>';qGrade(false,true,wrongIdx);}
  else{fd.innerHTML='<b style="color:#c0392b">✗ 回答错误</b>　正确答案：<b>'+String(q.a).replace(/</g,'&lt;')+'</b>';qGrade(false,true,null);}
  var box=document.getElementById('qBox');if(box)box.style.display='none';
  setTimeout(function(){FQ.idx++;FQ.reveal=false;if(FQ.idx>=qList().length)qEnd();else qRender();},1500);

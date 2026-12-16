@@ -3210,7 +3210,7 @@ window.jzEdit=function(){
   if(b){b.classList.toggle('on',editOn);b.textContent=editOn?'✅ 编辑中':'✏️ 编辑';}
   document.body.classList.toggle('jz-editing',editOn);
   document.querySelectorAll('details.map summary').forEach(function(s){s.tabIndex=editOn?-1:0;});
-  if(editOn){content.focus();say('编辑模式：点正文改字，改完再点一次退出');}
+  if(editOn){say('编辑模式：点正文改字，改完再点一次退出');}
 };
 
 /* 编辑模式下，面板按钮按住不抢焦点，保住正文选区和键盘 */
@@ -3523,6 +3523,21 @@ function ttsBuildChaps(){var sel=document.getElementById('ttsChap');if(sel.datas
 function ttsJumpChap(){var v=parseInt(document.getElementById('ttsChap').value);if(isNaN(v)||v<0)return;ttsIdx=v;ttsProg();if(!ttsPlaying)ttsPlayPause();else{speechSynthesis.cancel();ttsSpeak();}}
 function ttsStop(){ttsPlaying=false;speechSynthesis.cancel();document.getElementById('ttsPlayIco').innerHTML='<path d="M8 5.5v13a1 1 0 0 0 1.5.9l11-6.5a1 1 0 0 0 0-1.7l-11-6.5A1 1 0 0 0 8 5.5z"/>';document.getElementById('ttsBtn').classList.remove('playing');}
 function ttsClose(){ttsStop();document.getElementById('ttsPanel').style.display='none';}
+/* 视图切换记住笔记页滚动位置 */
+(function(){
+ var savedY=0;
+ var origSetView=window.setView;
+ window.setView=function(v){
+  try{
+   var nv=document.getElementById('notesView');
+   var wasNotes=nv&&nv.style.display!=='none';
+   if(wasNotes&&v!=='notes')savedY=window.scrollY||window.pageYOffset||0;
+   origSetView(v);
+   if(v==='notes'&&savedY>10){requestAnimationFrame(function(){requestAnimationFrame(function(){window.scrollTo(0,savedY);});});}
+  }catch(e){origSetView(v);}
+ };
+})();
+
 document.addEventListener('click',function(e){
  var p=document.getElementById('ttsPanel');
  if(p.style.display!=='flex')return;

@@ -291,6 +291,8 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 #ttsRateV{font-size:12px;color:#41576b;min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
 #ttsProg{font-size:12.5px;color:#41576b;font-variant-numeric:tabular-nums;flex:1;text-align:center}
 #ttsClose{width:26px;height:26px;border-radius:50%;border:1px solid #d9e2ec;background:#fff;color:#9aa7b3;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+body.jz-editing #content{outline:2.5px dashed #d94343;outline-offset:8px;border-radius:8px;background:#fffdf2}
+body.jz-editing::after{content:'✏️ 编辑模式开启中 · 再点「✅ 编辑中」退出';position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#c0392b;color:#fff;font-size:13.5px;font-weight:700;padding:7px 18px;border-radius:999px;z-index:150;box-shadow:0 3px 12px rgba(0,0,0,.22)}
 </style>
 <div id="topbar"><div class="tb-line"><span class="tb-seg l"></span><span class="tb-mid"><span class="tb-dot"></span><span class="tb-dm"></span><svg class="tb-book" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2b5d8a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7.5 4.5 4 5v13.5c3.5-.5 6 0 8 1.5 2-1.5 4.5-2 8-1.5V5c-3.5-.5-6 0-8 1.5Z"/><path d="M12 6.5V20"/></svg><span class="tb-dm"></span><span class="tb-dot"></span></span><span class="tb-seg r"></span></div></div>
 <script>window.addEventListener('DOMContentLoaded',function(){var pg=window.panelGroup;if(!pg)return;var wrap=function(g){pg(g);setTimeout(function(){document.querySelectorAll('#cardBb button').forEach(function(b){var t=b.textContent;if(t.indexOf('朗读本节')>-1||t.indexOf('语速')>-1)b.remove();});},0);};window.panelGroup=wrap;});</script>
@@ -3205,10 +3207,16 @@ window.jzEdit=function(){
   editOn=!editOn;
   content.setAttribute('contenteditable',editOn?'true':'false');
   var b=document.getElementById('btnEdit');
-  b.classList.toggle('on',editOn);
-  b.textContent=editOn?'✅ 编辑中':'✏️ 编辑';
-  if(editOn){say('编辑模式：点正文改字，改完再点一次退出');}
+  if(b){b.classList.toggle('on',editOn);b.textContent=editOn?'✅ 编辑中':'✏️ 编辑';}
+  document.body.classList.toggle('jz-editing',editOn);
+  document.querySelectorAll('details.map summary').forEach(function(s){s.tabIndex=editOn?-1:0;});
+  if(editOn){content.focus();say('编辑模式：点正文改字，改完再点一次退出');}
 };
+
+/* 编辑模式下，面板按钮按住不抢焦点，保住正文选区和键盘 */
+document.getElementById('cardBb').addEventListener('pointerdown',function(e){
+  if(editOn&&e.target.closest('button'))e.preventDefault();
+});
 
 /* ---------- 自动保存 ---------- */
 var t=null;

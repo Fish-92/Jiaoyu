@@ -3068,15 +3068,7 @@ function qStart(ci){
 function qWrongStart(){if(!QS.wrong.length){qSay('错题本是空的');return;}FQ={ci:-1,idx:0,wrong:[],reveal:false,mode:'wrong'};qRender();}
 function qList(){
  if(FQ.mode==='wrong'){var out=[];QS.wrong.forEach(function(x){
-   var t=x.t;
-   if(x.b&&x.b.length){
-    var segs2=t.split('＿＿＿');var ans2=String(x.a).split(/[；;]/);
-    t=segs2.map(function(s,i){
-     if(i<segs2.length-1){return s+(x.b.indexOf(i)>=0?'＿＿＿':'<span style="color:#7a8aa0">'+((ans2[i]||'').replace(/</g,'&lt;'))+'</span>');}
-     return s;
-    }).join('');
-   }
-   out.push({t:t,a:x.a,c:x.c,b:x.b||[],key:x.t});
+   out.push({t:x.t,a:x.a,c:x.c,b:x.b||[],key:x.t});
   });return out;}
  return FQ.list||[];
 }

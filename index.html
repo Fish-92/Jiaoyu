@@ -3128,7 +3128,7 @@ function qSubmit(){
   var u=qNorm(ip.value.trim());
   if(!u)empty++;
   var ok=u&&vars(ansArr[bi]||'').indexOf(u)>=0;
-  ip.disabled=true;
+  ip.readOnly=true;
   if(ok){ip.classList.add('qok');}
   else{
    wrongIdx.push(bi);ip.classList.add('qbad');
@@ -3145,13 +3145,13 @@ function qSubmit(){
  }else{
   qGrade(false,true,wrongIdx);
   fd.innerHTML='<b style="color:#c0392b">错 '+wrongIdx.length+' 空</b> <span style="color:#9aa7b3;font-size:12px">已自动收入错题本 · 点击空白处进入下一题</span>';
-  var wrap=document.getElementById('quizWrap'),done=false;
+  var done=false;
   var adv=function(e){
    if(done)return;
-   if(e.target.closest('input,button'))return;
-   done=true;wrap.removeEventListener('click',adv);qNext();
+   if(e.target.closest('button,a'))return;
+   done=true;document.removeEventListener('click',adv);qNext();
   };
-  wrap.addEventListener('click',adv);
+  document.addEventListener('click',adv);
  }
 }
 function qShow(){
@@ -3160,7 +3160,7 @@ function qShow(){
  var ansArr=String(q.a).split(/[；;]/);
  document.querySelectorAll('#qStem .qblank').forEach(function(ip){
   var bi=+ip.getAttribute('data-i');
-  ip.value=ansArr[bi]||'';ip.disabled=true;ip.classList.add('qok');
+  ip.value=ansArr[bi]||'';ip.readOnly=true;ip.classList.add('qok');
  });
  var box=document.getElementById('qBox');if(box)box.style.display='none';
  var fd=document.getElementById('qFeed');
@@ -3716,7 +3716,7 @@ function pomoTick(){
  pomo.left--;
  if(pomo.mode==='w')pomo.work++;
  if(pomo.left<0){pomoBeep();
-  if(pomo.mode==='w'){if(pomo.work>=60)pomoLog('skip',pomo.work);pomoCredit();pomo.cyc++;pomo.mode='r';pomo.rtotal=(pomo.cyc%4===0)?PSET.l*60:PSET.r*60;pomo.left=pomo.rtotal;pomoOpen();}
+  if(pomo.mode==='w'){if(pomo.work>=60)pomoLog('focus',pomo.work);pomoCredit();pomo.cyc++;pomo.mode='r';pomo.rtotal=(pomo.cyc%4===0)?PSET.l*60:PSET.r*60;pomo.left=pomo.rtotal;pomoOpen();}
   else{pomoLog('rest',pomo.rtotal);pomo.mode='w';pomo.left=PSET.w*60;pomoOpen();}
  }
  if(pomo.left%10===0)pomoSave();

@@ -257,11 +257,24 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 </style>
 <body><script>
 window.addEventListener('error',function(e){
+ var msg='⚠️ 脚本错误: '+(e.message||'?')+' @ '+(e.filename||'').split('/').pop()+':'+(e.lineno||'?');
+ var seen=[];
+ try{seen=JSON.parse(sessionStorage.getItem('jzErrSeen')||'[]');}catch(_){}
+ if(seen.indexOf(msg)>=0)return;
  var d=document.getElementById('jzErrBar');
- if(!d){d=document.createElement('div');d.id='jzErrBar';
-  d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;background:#c0392b;color:#fff;font-size:13px;padding:8px 12px;font-family:monospace;white-space:pre-wrap;';
-  document.body.appendChild(d);}
- d.textContent='⚠️ 脚本错误: '+(e.message||'?')+' @ '+(e.filename||'').split('/').pop()+':'+(e.lineno||'?');
+ if(!d){
+  d=document.createElement('div');d.id='jzErrBar';
+  d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;background:#c0392b;color:#fff;font-size:13px;padding:8px 36px 8px 12px;font-family:monospace;white-space:pre-wrap;';
+  var m=document.createElement('span');d.appendChild(m);
+  var x=document.createElement('span');x.textContent='✕';
+  x.style.cssText='position:absolute;top:2px;right:8px;cursor:pointer;font-size:16px;padding:2px 8px;border-radius:4px;';
+  x.onclick=function(ev){ev.stopPropagation();d.style.display='none';
+   try{var s=JSON.parse(sessionStorage.getItem('jzErrSeen')||'[]');if(s.indexOf(d._curMsg)<0)s.push(d._curMsg);sessionStorage.setItem('jzErrSeen',JSON.stringify(s));}catch(_){}};
+  d.appendChild(x);
+  document.body.appendChild(d);
+ }
+ d._curMsg=msg;d.style.display='block';
+ d.firstChild.textContent=msg+'（点✕关闭，本次不再提示同类错误）';
 });
 </script>
 <style>
@@ -3405,7 +3418,7 @@ var t=null;
 content.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){jzSave(false);},800);});
 window.jzSave=function(manual){
   soloStop();stopRead();setCloze(false);setSkel(false);syncBtns();
-  try{__saveContent();__saveBoldDiff();var d=new Date();status.textContent='已保存 '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2);}catch(e){status.textContent='保存失败';}
+  try{__saveContent();__saveBoldDiff();var d=new Date();if(status)status.textContent='已保存 '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2);}catch(e){if(status)status.textContent='保存失败';}
   if(manual){setTimeout(function(){status.textContent='';},2500);}
 };
 

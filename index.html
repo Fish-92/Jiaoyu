@@ -2856,6 +2856,7 @@ function rArchive(){
 }
 function fmtSec(s){s=Math.floor(s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+':':'')+('0'+m).slice(-2)+':'+('0'+Math.floor(s%60)).slice(-2);}
 function renderRec(){
+ if(!R.rows)R.rows=[];if(!R.book)R.book=[];if(!R.days)R.days={};if(typeof R.rounds==='undefined')R.rounds=0;if(typeof R.rtSec==='undefined')R.rtSec=0;if(!R.curStart)R.curStart=rToday();
  var t0=new Date();t0.setHours(0,0,0,0);var today=rToday();
  if(typeof R.rtSec==='undefined')R.rtSec=rDaySec();
  var d=R.days[today]||{rounds:0,sec:0};
@@ -3414,7 +3415,7 @@ function applyClozeChapter(){
  var head=clozeChapterHead();
  if(head===clozeCurHead)return;
  clozeCurHead=head;
- clozeMap.forEach(function(o){o.el.innerHTML=o.orig;o.el.style.cursor='';o.el.removeAttribute('data-cz');});
+ clozeMap.forEach(function(o){o.el.innerHTML=o.orig;o.el.style.cursor='';if(o.el.getAttribute('data-cz')!=='0')o.el.removeAttribute('data-cz');});
  clozeMap=[];
  if(!head)return;
  var cands=[],n=head.nextElementSibling;
@@ -3428,6 +3429,7 @@ function applyClozeChapter(){
   n=n.nextElementSibling;
  }
  cands.forEach(function(el,i){
+  if(el.getAttribute('data-cz')==='0'){clozeMap.push({el:el,orig:el.innerHTML});return;}
   var t=el.textContent.replace(/\s/g,'');
   if(t.length<2||t.length>20)return;
   if(i%2===1)return;
@@ -3557,7 +3559,8 @@ content.addEventListener('click',function(e){
   var t=e.target;
   var dot=t.closest?t.closest('.mkdot'):null;
   if(dot){e.preventDefault();cycleMark(dot);return;}
-  if(soloOn){var sq=t.closest?t.closest('[data-czq]'):null;
+  if(clozeOn){var cz=t.closest?t.closest('[data-cz]'):null;if(cz){e.preventDefault();revealCloze(cz);return;}}
+ if(soloOn){var sq=t.closest?t.closest('[data-czq]'):null;
    if(sq){e.preventDefault();
     if(sq.getAttribute('data-czq')==='1'){sq.innerHTML='<span style="color:#2fa84f;font-weight:700">'+sq.dataset.orig.replace(/<[^>]+>/g,'')+'</span>';sq.removeAttribute('data-czq');sq.setAttribute('data-czr','1');setTimeout(function(){soloNext();},1100);}
     return;}}
@@ -3680,7 +3683,7 @@ var PANEL_DEFS={
  edit:{items:[['🅱','加粗','jzBold()'],['✏️','编辑模式','jzEdit()']]},
  rec:{items:[['🕳','挖空','jzCloze()'],['❓','逐个挖','jzSolo()'],['📻','朗读本节','jzRead()'],['⏩','语速1','jzRate()']]},
  view:{items:[['Ａ−','缩小','jzFont(-1)'],['Ａ＋','放大','jzFont(1)']]},
- file:{items:[['💾','保存','jzSave(true)'],['⬇','导出','jzExport()']]}
+ file:{items:[]}
 };
 var panelCur=null;
 function panelMark(){document.querySelectorAll('#cardA .tgh').forEach(function(b){b.classList.toggle('on',b.dataset.g===panelCur);});}

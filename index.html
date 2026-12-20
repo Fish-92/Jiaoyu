@@ -223,7 +223,7 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 .rcell{cursor:pointer}
 .rdel{cursor:pointer;color:#9aa7b3;padding:0 6px}
 .pop{display:none;position:fixed;right:16px;bottom:128px;width:252px;max-height:56vh;overflow:auto;background:#fff;border:1px solid #d9e2ec;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.18);z-index:98}
-.pop .pt{padding:9px 12px;font-size:13px;font-weight:700;color:#2b5d8a;border-bottom:1px solid #d9e2ec;position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center}
+.pop .pt{padding:9px 12px;font-size:13px;font-weight:700;color:#2b5d8a;border-bottom:1px solid #d9e2ec;position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;z-index:2}
 .popi{padding:7px 12px;font-size:14px;cursor:pointer;border-top:1px solid #eef2f6;display:flex;gap:8px;align-items:center}
 .popi:hover{background:#f0f5fa}
 .popi b{flex:1}
@@ -359,6 +359,11 @@ body.jz-editing::after{content:'✏️ 编辑模式开启中 · 再点「✅ 编
 <div class="vr-hd"><span class="vr-tt">🎤 语音背诵</span><button class="vr-x" onclick="vRecClose()">✕</button></div>
 <div class="vr-name" id="vName"></div>
 <div class="vr-seg"><div class="on" id="vSegMap" onclick="vSetMode('map')">📇 导图模式</div><div id="vSegBody" onclick="vSetMode('body')">📖 具体内容</div></div>
+<div id="vPtNav" style="display:none;align-items:center;gap:8px;background:#f0f5fa;border:1px solid #d9e2ec;border-radius:10px;padding:6px 10px;margin-bottom:10px;font-size:14px">
+<button class="mbtn" style="padding:2px 12px" onclick="vPtMove(-1)">◀</button>
+<span id="vPtName" style="flex:1;text-align:center;color:#2b5d8a;font-weight:700"></span>
+<button class="mbtn" style="padding:2px 12px" onclick="vPtMove(1)">▶</button>
+</div>
 <div class="vr-target" id="vHint">导图模式：背出标题框架，检查说漏了哪些 · 具体内容：直接背，统计加粗关键词覆盖率</div>
 <div class="vr-micwrap"><button class="vr-mic" id="vMic" onclick="vRecToggle()"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><small>点按说话</small></button></div>
 <div class="vr-trans" id="vTrans">…</div>
@@ -2810,7 +2815,7 @@ function rAddChapters(hid){
  names=names.filter(function(n){return !R.rows.some(function(r){return r.name===n;});});
  if(!names.length){rSay('该章小节已全部在复习表中');return;}
  var ids=[];
- names.forEach(function(n){var row={id:'r'+Date.now()+Math.random().toString(36).slice(2,7),name:n,start:addD(rToday(),1),checks:{}};R.rows.unshift(row);ids.push(row.id);});
+ names.forEach(function(n){var row={id:'r'+Date.now()+Math.random().toString(36).slice(2,7),name:n,start:rToday(),checks:{}};R.rows.unshift(row);ids.push(row.id);});
  rSave();renderRec();
  var st=document.getElementById('recStatus');
  if(st)st.innerHTML='已加入整章 '+names.length+' 个小节（今天背过一轮） · <span style="color:#2b5d8a;cursor:pointer;text-decoration:underline" onclick="rUndo()">↩ 误点整章撤回</span>';
@@ -2818,10 +2823,10 @@ function rAddChapters(hid){
 }
 function rAdd(name){
  if(R.rows.some(function(r){return r.name===name;})){rSay('已在复习表中');return;}
- R.rows.unshift({id:'r'+Date.now(),name:name,start:addD(rToday(),1),checks:{}});
+ R.rows.unshift({id:'r'+Date.now(),name:name,start:rToday(),checks:{}});
  rSave();renderRec();
  var st=document.getElementById('recStatus');
- if(st)st.innerHTML='已加入（明天开始复习） · <span style="color:#2b5d8a;cursor:pointer;text-decoration:underline" onclick="rUndo()">↩ 误点撤回</span>';
+ if(st)st.innerHTML='已加入（今天开始复习） · <span style="color:#2b5d8a;cursor:pointer;text-decoration:underline" onclick="rUndo()">↩ 误点撤回</span>';
  rLast={addRowId:R.rows[0].id};
 }
 function rCk(id,idx){var r=R.rows.find(function(x){return x.id===id;});if(!r)return;
@@ -2843,26 +2848,32 @@ function rDel(id){R.rows=R.rows.filter(function(x){return x.id!==id});rSave();re
 function rFilterToggle(){rFilter=!rFilter;renderRec();}
 function rDaySec(){var s=0;Object.keys(R.days).forEach(function(k){s+=(R.days[k].sec||0);});return s;}
 function rArchive(){
- var sec=rDaySec();
- if(R.rounds===0&&R.rows.filter(function(r){return r.start>=R.curStart;}).length===0){rSay('本轮还没有背诵记录');return;}
+ var sec=R.rtSec||0;
+ if(R.rounds===0&&R.rows.filter(function(r){return r.start>=R.curStart;}).length===0&&sec===0){rSay('本轮还没有记录');return;}
  R.book.push({start:R.curStart,end:rToday(),rounds:R.rounds,sec:sec,items:R.rows.filter(function(r){return r.start>=R.curStart;}).length});
- R.rounds=0;R.days={};R.curStart=rToday();rSave();renderRec();
+ R.rounds=0;R.rtSec=0;R.curStart=rToday();rSave();renderRec();
  rSay('已归档第 '+R.book.length+' 轮，第 '+(R.book.length+1)+' 轮开始');
 }
 function fmtSec(s){s=Math.floor(s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+':':'')+('0'+m).slice(-2)+':'+('0'+Math.floor(s%60)).slice(-2);}
 function renderRec(){
  var t0=new Date();t0.setHours(0,0,0,0);var today=rToday();
+ if(typeof R.rtSec==='undefined')R.rtSec=rDaySec();
  var d=R.days[today]||{rounds:0,sec:0};
  document.getElementById('recStats').innerHTML=
   '<div class="statbox"><div class="v">'+d.rounds+'</div><div class="l">今日背诵（轮）</div></div>'+
   '<div class="statbox"><div class="v">'+R.rounds+'</div><div class="l">本轮累计（轮）</div></div>'+
   '<div class="statbox"><div class="v">'+fmtSec(d.sec)+'</div><div class="l">今日时长（番茄钟）</div></div>'+
-  '<div class="statbox"><div class="v">'+fmtSec(rDaySec())+'</div><div class="l">本轮时长</div></div>';
+  '<div class="statbox"><div class="v">'+fmtSec(R.rtSec||0)+'</div><div class="l">本轮时长</div></div>';
  var fb=document.getElementById('rFilterBtn');if(fb)fb.textContent=rFilter?'🔎 看全部':'🔎 只看本轮';
  var cur=R.rows.filter(function(r){return r.start>=R.curStart;});
  var pct=Math.min(100,Math.round(cur.length/tocTotal()*100));
  var rh='<div class="mcard open"><div class="mch">📚 第 '+(R.book.length+1)+' 轮<span class="pct">'+cur.length+' / '+tocTotal()+' 节</span></div><div class="mbody">'
   +'<div class="qbar"><div class="bar"><i style="width:'+pct+'%"></i></div><span>'+pct+'%</span></div>';
+ if(cur.length){
+  rh+='<div style="font-size:13px;color:#222;line-height:2;margin-top:4px">';
+  cur.forEach(function(r0){var _done=(r0.checks||[]).filter(Boolean).length;rh+='<div>· '+r0.name+' <span style="color:#9aa7b3;font-size:12px">'+_done+'/7</span></div>';});
+  rh+='</div>';
+ }
  if(R.book.length){
   rh+='<div style="font-size:12.5px;color:#41576b;line-height:2;margin-top:4px">';
   R.book.forEach(function(b,i){rh+='<div>第 '+(i+1)+' 轮 · '+b.start.slice(5)+' 起 · 背 '+b.items+' 节 · '+b.rounds+' 轮次 · '+fmtSec(b.sec)+'</div>';});
@@ -2926,7 +2937,8 @@ function backupAll(){
   var data={v:4,recite:R,quiz:(typeof QS!=='undefined'?QS:null),marks:localStorage.getItem('jz_nb_all_marks')||'{}',
   pomo:localStorage.getItem('jz_pomo'),pomo_log:localStorage.getItem('jz_pomo_log'),
   pomo_set:localStorage.getItem('jz_pomo_set'),pomo_voice:localStorage.getItem('jz_pomo_voice'),
-  notes:localStorage.getItem('jz_nb_all')};
+  notes:localStorage.getItem('jz_nb_all'),notes_v11:localStorage.getItem('jz_nb_all_v11'),
+  bold:localStorage.getItem('jz_bold_v1'),bold_base:localStorage.getItem('jz_bold_v1_base')};
   var blob=new Blob([JSON.stringify(data)],{type:'application/json'});
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download='教综备份.json';document.body.appendChild(a);a.click();
@@ -2949,6 +2961,9 @@ function importAll(inp){
    if(d.pomo_set)localStorage.setItem('jz_pomo_set',d.pomo_set);
    if(d.pomo_voice)localStorage.setItem('jz_pomo_voice',d.pomo_voice);
    if(d.notes)localStorage.setItem('jz_nb_all',d.notes);
+   if(d.notes_v11)localStorage.setItem('jz_nb_all_v11',d.notes_v11);
+   if(d.bold)localStorage.setItem('jz_bold_v1',d.bold);
+   if(d.bold_base)localStorage.setItem('jz_bold_v1_base',d.bold_base);
    rSay('导入成功，即将刷新…');setTimeout(function(){location.reload();},800);
   }catch(e){rSay('导入失败：'+e.message);}
  };
@@ -2969,7 +2984,17 @@ function vFindHead(){
 }
 function buildKws(){
  VR.kws=[];var tg=vFindHead();if(!tg){VR.kws=['（笔记中未找到对应标题）'];return;}
- var lv=+tg.tagName.charAt(1),n=tg.nextElementSibling;
+ var lv=+tg.tagName.charAt(1);
+ if(VR.mode==='body'&&VR.pts&&VR.pts.length){
+  var ps=VR.pts[VR.pi].el,plv=+ps.tagName.charAt(1),m=ps.nextElementSibling;
+  while(m){
+   if(/^H[1-4]$/.test(m.tagName)&&+m.tagName.charAt(1)<=plv)break;
+   m.querySelectorAll('strong,b').forEach(function(b){var t=b.textContent.replace(/\s/g,'');if(t.length>=2&&t.length<=12&&VR.kws.indexOf(t)<0)VR.kws.push(t);});
+   m=m.nextElementSibling;
+  }
+  VR.kws=VR.kws.slice(0,14);return;
+ }
+ var n=tg.nextElementSibling;
  while(n){
   if(/^H[1-4]$/.test(n.tagName)&&+n.tagName.charAt(1)<=lv)break;
   if(VR.mode==='map'){
@@ -2989,23 +3014,61 @@ function drawVRec(){
  document.getElementById('vSegBody').className=VR.mode==='body'?'on':'';
  var t=document.getElementById('vTrans');
  t.textContent=VR.finalText||'…';
+ var pnav=document.getElementById('vPtNav');
+ if(pnav){
+  if(VR.mode==='body'&&VR.pts&&VR.pts.length>1){
+   pnav.style.display='flex';
+   document.getElementById('vPtName').textContent=(VR.pi+1)+'/'+VR.pts.length+' · '+VR.pts[VR.pi].name;
+  }else pnav.style.display='none';
+ }
  var res=document.getElementById('vRes');
  if(!VR.finalText||!VR.kws.length||VR.kws[0].indexOf('未找到')===0){res.style.display='none';return;}
- var tn=vNorm(VR.finalText),hits=0,out='';
- VR.kws.forEach(function(k){var ok=tn.indexOf(vNorm(k))>=0;if(ok)hits++;out+='<span class="kw'+(ok?' ok':'')+'">'+k+'</span>';});
+ var VHOMO={'的':'得','地':'得','做':'作','在':'再','像':'象','蓝':'篮','侯':'候','拨':'拔','密':'蜜','辩':'辨','艰':'坚','己':'已','克':'刻'};
+function vHx(s){var o='';for(var i=0;i<s.length;i++){var c=s[i];o+=(VHOMO[c]||c);}return o;}
+function vCover(k,t){
+ if(!k.length)return 0;
+ var i=0,c=0;
+ for(var j=0;j<t.length&&i<k.length;j++){if(t[j]===k[i]){i++;c++;}}
+ return c/k.length;
+}
+function vFuzzy(k,tn){
+ var kk=vHx(vNorm(k)),tt=vHx(tn);
+ if(tt.indexOf(kk)>=0)return true;
+ if(kk.length>=2&&vCover(kk,tt)>=0.6)return true;
+ if(kk.length>=4&&vCover(kk,tt)>=0.5)return true;
+ return false;
+}
+var tn=vNorm(VR.finalText),hits=0,out='';
+ VR.kws.forEach(function(k){var ok=vFuzzy(k,tn);if(ok)hits++;out+='<span class="kw'+(ok?' ok':'')+'">'+k+'</span>';});
  var cov=Math.round(hits/VR.kws.length*100);
  res.style.display='block';
  document.getElementById('vScore').textContent=cov+'%';
  document.getElementById('vKws').innerHTML=out;
  document.getElementById('vMark').textContent='自动标记 '+(cov>=90?'🟢':(cov>=60?'🟡':'🔴'));
 }
+function vBuildPts(){
+ VR.pts=[];VR.pi=0;
+ var tg=vFindHead();if(!tg)return;
+ var lv=+tg.tagName.charAt(1),n=tg.nextElementSibling;
+ while(n){
+  if(/^H[1-4]$/.test(n.tagName)&&+n.tagName.charAt(1)<=lv)break;
+  if(/^H[1-4]$/.test(n.tagName)&&+n.tagName.charAt(1)===lv+1){var t=n.textContent.replace(/\s+/g,' ').trim().replace(/【.*?】/g,'').trim();if(t)VR.pts.push({el:n,name:t});}
+  n=n.nextElementSibling;
+ }
+}
+function vPtMove(d){
+ if(!VR.pts.length)return;
+ VR.pi=(VR.pi+d+VR.pts.length)%VR.pts.length;
+ VR.finalText='';VR.kws=[];
+ buildKws();drawVRec();
+}
 function vRecOpen(id){
- VR.rowId=id;VR.mode='map';VR.finalText='';
+ VR.rowId=id;VR.mode='map';VR.finalText='';VR.pts=[];VR.pi=0;
  var row=R.rows.find(function(x){return x.id===id;});if(!row)return;
  document.getElementById('vRec').style.display='flex';
  document.getElementById('vName').textContent=row.name;
- document.getElementById('vHint').textContent=vSupport()?'导图模式：背出标题框架，检查说漏了哪些 · 具体内容：直接背，统计加粗关键词覆盖率':'⚠️ 当前环境不支持语音识别——请用 Safari 打开本网址使用（数据互通）';
- buildKws();drawVRec();
+ document.getElementById('vHint').textContent=vSupport()?'导图模式：背出标题框架，检查说漏了哪些 · 具体内容：按知识点拆分背，统计加粗关键词覆盖率':'⚠️ 当前环境不支持语音识别——请用 Safari 打开本网址使用（数据互通）';
+ vBuildPts();buildKws();drawVRec();
 }
 function vRecClose(){vRecStop();document.getElementById('vRec').style.display='none';}
 function vSetMode(m){VR.mode=m;VR.finalText='';buildKws();drawVRec();}
@@ -3214,6 +3277,8 @@ renderRec();renderQuizHome();
 <div class="pp-stat"><div class="v" id="ppWeek">0:00</div><div class="l">本周专注</div></div>
 </div>
 <div id="ppLog"></div>
+<div id="ppHistHead" onclick="pomoHistToggle()" style="cursor:pointer;margin:12px 0 4px;padding:7px 10px;background:#fdeae6;border:1px solid #f3cdc5;border-radius:10px;color:#c0392b;font-weight:700;font-size:13.5px;display:flex;justify-content:space-between;align-items:center">📅 历史记录<span id="ppHistArrow">▸</span></div>
+<div id="ppHist" style="display:none;padding:2px 10px 6px;font-size:13px"></div>
 <div class="pp-modes">
 <div class="toms">
 <div class="tom on" id="tom0" onclick="pomoModeSel(0)"><span class="e">🍙</span><span class="n" id="tom0n">原始 25/5</span></div>
@@ -3339,23 +3404,49 @@ function say(m){if(!status)return;status.textContent=m;setTimeout(function(){if(
 /* ---------- 挖空 ---------- */
 var clozeOn=false,clozeMap=[];
 window.jzCloze=function(){setCloze(!clozeOn);syncBtns();};
+var clozeCurHead=null,clozeScrollBound=false;
+function clozeChapterHead(){
+ var y=(window.scrollY||0)+window.innerHeight*0.3,head=null;
+ content.querySelectorAll('h1').forEach(function(x){if(x.offsetTop<=y)head=x;});
+ return head;
+}
+function applyClozeChapter(){
+ var head=clozeChapterHead();
+ if(head===clozeCurHead)return;
+ clozeCurHead=head;
+ clozeMap.forEach(function(o){o.el.innerHTML=o.orig;o.el.style.cursor='';o.el.removeAttribute('data-cz');});
+ clozeMap=[];
+ if(!head)return;
+ var cands=[],n=head.nextElementSibling;
+ while(n){
+  if(/^H1$/.test(n.tagName))break;
+  n.querySelectorAll('strong,b').forEach(function(el){
+   if(el.closest('details.map')||el.closest('.note'))return;
+   if(el.querySelector('[data-cz]'))return;
+   cands.push(el);
+  });
+  n=n.nextElementSibling;
+ }
+ cands.forEach(function(el,i){
+  var t=el.textContent.replace(/\s/g,'');
+  if(t.length<2||t.length>20)return;
+  if(i%2===1)return;
+  clozeMap.push({el:el,orig:el.innerHTML});
+  el.innerHTML='<span class="cz">＿＿＿</span>';
+  el.setAttribute('data-cz','1');el.style.cursor='pointer';
+ });
+}
+function __clozeScroll(){if(!clozeOn)return;clearTimeout(window.__czT);window.__czT=setTimeout(applyClozeChapter,200);}
 function setCloze(on){
   if(on===clozeOn)return;
   if(on){
-    clozeMap=[];
-    content.querySelectorAll('strong,b').forEach(function(el){
-      if(el.closest('details.map')||el.closest('.note'))return;
-      if(el.querySelector('[data-cz]'))return;
-      var t=el.textContent.replace(/\s/g,'');
-      if(t.length<1)return;
-      clozeMap.push({el:el,orig:el.innerHTML});
-      el.innerHTML='<span class="cz">＿＿＿</span>';
-      el.setAttribute('data-cz','1');el.style.cursor='pointer';
-    });
-    clozeOn=true;say('挖空模式：点红空显示答案');
+    clozeOn=true;applyClozeChapter();
+    if(!clozeScrollBound){window.addEventListener('scroll',__clozeScroll,{passive:true});clozeScrollBound=true;}
+    say('挖空模式（限当前章·隔一空）：点红空显示答案');
   }else{
+    clozeOn=false;
     clozeMap.forEach(function(o){o.el.innerHTML=o.orig;o.el.style.cursor='';o.el.removeAttribute('data-cz');});
-    clozeMap=[];clozeOn=false;
+    clozeMap=[];clozeCurHead=null;
   }
 }
 function revealCloze(el){
@@ -3714,7 +3805,7 @@ function pomoTick(){
  if(pomo.left%10===0)pomoSave();
  pomoDraw();
 }
-function pomoCredit(log){if(!pomo.work)return;try{if(log&&pomo.mode==='w'&&pomo.work>=60)pomoLog('pause',pomo.work);var sec=pomo.work;pomo.work=0;var t=pomoDay();var k='jz_recite_v2';var d=JSON.parse(localStorage.getItem(k)||'{"rows":[],"rounds":0,"days":{}}');if(!d.days)d.days={};if(!d.days[t])d.days[t]={rounds:0,sec:0};d.days[t].sec=(d.days[t].sec||0)+sec;localStorage.setItem(k,JSON.stringify(d));try{if(typeof R!=='undefined'&&R.days){if(!R.days[t])R.days[t]={rounds:0,sec:0};R.days[t].sec=(R.days[t].sec||0)+sec;}}catch(e){}pomoSave();if(typeof renderRec==='function')renderRec();}catch(e){}}
+function pomoCredit(log){if(!pomo.work)return;try{if(log&&pomo.mode==='w'&&pomo.work>=60)pomoLog('pause',pomo.work);var sec=pomo.work;pomo.work=0;var t=pomoDay();var k='jz_recite_v2';var d=JSON.parse(localStorage.getItem(k)||'{"rows":[],"rounds":0,"days":{}}');if(!d.days)d.days={};if(!d.days[t])d.days[t]={rounds:0,sec:0};d.days[t].sec=(d.days[t].sec||0)+sec;d.rtSec=(d.rtSec||0)+sec;localStorage.setItem(k,JSON.stringify(d));try{if(typeof R!=='undefined'){if(R.days){if(!R.days[t])R.days[t]={rounds:0,sec:0};R.days[t].sec=(R.days[t].sec||0)+sec;}R.rtSec=(R.rtSec||0)+sec;}}catch(e){}pomoSave();if(typeof renderRec==='function')renderRec();}catch(e){}}
 function pomoDaySec(){var s=0,t0=pomoDay();PLOG.forEach(function(x){if(pomoDayStr(x.ts)===t0)s+=x.dur;});return s;}
 function pomoDayStr(ts){var d=new Date(ts);d.setHours(d.getHours()-4);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
 function pomoWeekSec(){var s=0,cut=Date.now()-7*86400000;PLOG.forEach(function(x){if(x.ts>=cut)s+=x.dur;});return s;}
@@ -3781,7 +3872,13 @@ function pomoDraw(){
    var f=function(d){return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);};
    var tt2=x.type==='focus'?['🍅','专注']:x.type==='rest'?['🌿','休息']:x.type==='skip'?['⏭️','跳过']:['⏸','暂停'];h+='<div class="lg'+(x.type==='rest'?' r':'')+'"><span>'+tt2[0]+'</span><span class="tm">'+f(st)+'–'+f(en)+'</span><b>'+tt2[1]+'</b><span class="dr">'+Math.round(x.dur/60)+' 分钟</span></div>';}
   lg.innerHTML=h||'<div style="color:#c9a99f">今天的专注记录会显示在这里</div>';}
+ pomoHistRender();
 }
+function pomoHistToggle(){var el=document.getElementById('ppHist');var open=el.style.display!=='none';el.style.display=open?'none':'block';document.getElementById('ppHistArrow').textContent=open?'▸':'▾';if(!open)pomoHistRender();}
+function pomoHistRender(){var el=document.getElementById('ppHist');if(!el)return;var by={};
+ PLOG.forEach(function(x){if(x.type==='rest')return;var d=pomoDayStr(x.ts);if(!by[d])by[d]={n:0,sec:0};by[d].n++;by[d].sec+=x.dur||0;});
+ var days=Object.keys(by).sort().reverse().slice(0,7);
+ el.innerHTML=days.length?days.map(function(d){var b=by[d];return '<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px dashed #f2e6da"><span style="color:#7a4a12">'+d.slice(5).replace('-','/')+'</span><span style="color:#c0392b;font-weight:700">🍅×'+b.n+'</span><span style="color:#a58a72">'+fmtSec(b.sec)+'</span></div>';}).join(''):'<div style="color:#c9a99f;font-size:12.5px">暂无历史记录</div>';}
 function pomoBeep(){try{var ac=new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=880;g.gain.value=.12;o.start();setTimeout(function(){o.frequency.value=1175;},180);setTimeout(function(){o.stop();ac.close();},460);}catch(e){}}
 window.pomoStart=function(){if(pomo.run)return;pomo.run=true;pomo.tm=setInterval(pomoTick,1000);pomoSave();pomoDraw();};
 window.pomoPause=function(){pomoCredit(true);pomo.run=false;clearInterval(pomo.tm);pomoSave();pomoDraw();};

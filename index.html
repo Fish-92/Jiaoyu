@@ -84,7 +84,7 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 #pomoPanel button{border:1px solid #2b5d8a;background:#fff;color:#2b5d8a;border-radius:8px;padding:5px 14px;cursor:pointer;font-size:15px}
 #pomoMode{font-size:13px;color:#41576b}
 #pomoCycles{font-size:12px;letter-spacing:2px;color:#c0392b}
-[data-cz]{color:#c0392b !important}
+[data-cz='1']{color:#c0392b !important}
 .sklh{cursor:pointer;user-select:none}
 .sklh::after{content:' ▸';color:#2b5d8a;font-size:.8em}
 .sklh.sklopen::after{content:' ▾'}
@@ -254,7 +254,15 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 .wtx{flex:1;color:#333}
 #recStatus,#quizStatus{font-size:12px;color:#41576b;min-height:16px;margin:4px 2px}
 </style>
-<body>
+<body><script>
+window.addEventListener('error',function(e){
+ var d=document.getElementById('jzErrBar');
+ if(!d){d=document.createElement('div');d.id='jzErrBar';
+  d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;background:#c0392b;color:#fff;font-size:13px;padding:8px 12px;font-family:monospace;white-space:pre-wrap;';
+  document.body.appendChild(d);}
+ d.textContent='⚠️ 脚本错误: '+(e.message||'?')+' @ '+(e.filename||'').split('/').pop()+':'+(e.lineno||'?');
+});
+</script>
 <style>
 .tcard{background:rgba(255,255,255,.62);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.85);border-radius:20px;box-shadow:0 8px 28px rgba(30,60,100,.18);padding:10px;display:none;z-index:5}
 .tgh{display:flex;flex-direction:row;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 3px rgba(30,60,100,.08);color:#2b5d8a;font-weight:700;font-size:15px;padding:10px 16px;border-radius:13px;cursor:pointer;white-space:nowrap;width:auto}
@@ -2789,6 +2797,7 @@ var QUIZ=[["第一章 教育与教育学", [["（一）教育的词源\n①孟�
 var RKEY='jz_recite_v2';
 var R={rows:[],rounds:0,days:{},book:[],curStart:null};
 try{var _r=JSON.parse(localStorage.getItem(RKEY)||'null');if(_r){for(var k in R)if(_r[k]!==undefined)R[k]=_r[k];}}catch(e){}
+try{if(!Array.isArray(R.rows))R.rows=[];if(!Array.isArray(R.book))R.book=[];if(!R.days||typeof R.days!=='object'||Array.isArray(R.days))R.days={};if(typeof R.rounds!=='number')R.rounds=0;if(typeof R.rtSec!=='number')R.rtSec=0;if(!R.curStart)R.curStart=rToday();}catch(e){}
 function rToday(){var d=new Date();d.setHours(d.getHours()-4);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
 if(!R.curStart)R.curStart=rToday();
 
@@ -2856,7 +2865,7 @@ function rArchive(){
 }
 function fmtSec(s){s=Math.floor(s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+':':'')+('0'+m).slice(-2)+':'+('0'+Math.floor(s%60)).slice(-2);}
 function renderRec(){
- if(!R.rows)R.rows=[];if(!R.book)R.book=[];if(!R.days)R.days={};if(typeof R.rounds==='undefined')R.rounds=0;if(typeof R.rtSec==='undefined')R.rtSec=0;if(!R.curStart)R.curStart=rToday();
+ if(!Array.isArray(R.rows))R.rows=[];if(!Array.isArray(R.book))R.book=[];if(!R.days||typeof R.days!=='object'||Array.isArray(R.days))R.days={};if(typeof R.rounds!=='number')R.rounds=0;if(typeof R.rtSec!=='number')R.rtSec=0;if(!R.curStart)R.curStart=rToday();
  var t0=new Date();t0.setHours(0,0,0,0);var today=rToday();
  if(typeof R.rtSec==='undefined')R.rtSec=rDaySec();
  var d=R.days[today]||{rounds:0,sec:0};
@@ -2939,7 +2948,7 @@ function backupAll(){
   pomo:localStorage.getItem('jz_pomo'),pomo_log:localStorage.getItem('jz_pomo_log'),
   pomo_set:localStorage.getItem('jz_pomo_set'),pomo_voice:localStorage.getItem('jz_pomo_voice'),
   notes:localStorage.getItem('jz_nb_all'),notes_v11:localStorage.getItem('jz_nb_all_v11'),
-  bold:localStorage.getItem('jz_bold_v1'),bold_base:localStorage.getItem('jz_bold_v1_base')};
+  bold:localStorage.getItem('jz_bold_v1'),bold_base:localStorage.getItem('jz_bold_v1_base'),content:localStorage.getItem('jz_content_v1')};
   var blob=new Blob([JSON.stringify(data)],{type:'application/json'});
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download='教综备份.json';document.body.appendChild(a);a.click();
@@ -2965,6 +2974,7 @@ function importAll(inp){
    if(d.notes_v11)localStorage.setItem('jz_nb_all_v11',d.notes_v11);
    if(d.bold)localStorage.setItem('jz_bold_v1',d.bold);
    if(d.bold_base)localStorage.setItem('jz_bold_v1_base',d.bold_base);
+   if(d.content)localStorage.setItem('jz_content_v1',d.content);
    rSay('导入成功，即将刷新…');setTimeout(function(){location.reload();},800);
   }catch(e){rSay('导入失败：'+e.message);}
  };
@@ -3316,9 +3326,16 @@ window.setView=function(v){
   window.scrollTo(0,0);
 };
 
-/* ---------- 内容加载（沿用旧 key，之前改过的内容不丢） ---------- */
+/* ---------- 内容加载：图片占位版全文(小体积·全保真·防5MB超限) ---------- */
+var __origHTML=content.innerHTML;
 var saved=null;try{saved=localStorage.getItem(KEY);}catch(e){}
 if(saved&&saved.trim()){content.innerHTML=saved;}
+var CKEY='jz_content_v1';
+function __stripImgs(html){var n=0;return html.replace(/<img\b[^>]*>/gi,function(tag){if(!/src="data:/i.test(tag))return tag;var t2=tag.replace(/\s*src="data:[^"]*"/i,'');return t2.replace(/<img\b/i,'<img data-jzsrc="'+(n++)+'"');});}
+function __fillImgs(html){var srcs=[];var raw=(__origHTML||'').match(/<img\b[^>]*src="data:[^"]*"[^>]*>/gi)||[];raw.forEach(function(t){var m=t.match(/src="data:[^"]*"/i);if(m)srcs.push(m[0]);});return html.replace(/<img\b[^>]*>/gi,function(tag){var m=tag.match(/data-jzsrc="(\d+)"/);if(!m)return tag;var s=srcs[+m[1]];if(!s)return tag;if(/\ssrc=/i.test(tag))return tag.replace(/\ssrc="[^"]*"/i,' '+s);return tag.replace(/<img\b/i,'<img '+s);});}
+function __saveContent(){try{localStorage.setItem(CKEY,__stripImgs(content.innerHTML));}catch(e){}}
+function __loadContent(){try{var sv=localStorage.getItem(CKEY);if(!sv)return;content.innerHTML=__fillImgs(sv);}catch(e){}}
+__loadContent();
 /* ---------- 加粗差量持久化(防5MB超限) ---------- */
 var BKEY='jz_bold_v1';
 function __st(t){return t.replace(/\s+/g,'');}
@@ -3387,7 +3404,7 @@ var t=null;
 content.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){jzSave(false);},800);});
 window.jzSave=function(manual){
   soloStop();stopRead();setCloze(false);setSkel(false);syncBtns();
-  try{__saveBoldDiff();var d=new Date();status.textContent='已保存 '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2);}catch(e){status.textContent='保存失败';}
+  try{__saveContent();__saveBoldDiff();var d=new Date();status.textContent='已保存 '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2);}catch(e){status.textContent='保存失败';}
   if(manual){setTimeout(function(){status.textContent='';},2500);}
 };
 

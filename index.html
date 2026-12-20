@@ -253,6 +253,7 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 .wid{font-family:monospace;color:#41576b;font-size:12px;flex:none}
 .wtx{flex:1;color:#333}
 #recStatus,#quizStatus{font-size:12px;color:#41576b;min-height:16px;margin:4px 2px}
+[data-czr],[data-czr] *{color:#2e7d36 !important}
 </style>
 <body><script>
 window.addEventListener('error',function(e){
@@ -2881,7 +2882,7 @@ function renderRec(){
   +'<div class="qbar"><div class="bar"><i style="width:'+pct+'%"></i></div><span>'+pct+'%</span></div>';
  if(cur.length){
   rh+='<div style="font-size:13px;color:#222;line-height:2;margin-top:4px">';
-  cur.forEach(function(r0){var _done=(r0.checks||[]).filter(Boolean).length;rh+='<div>· '+r0.name+' <span style="color:#9aa7b3;font-size:12px">'+_done+'/7</span></div>';});
+  cur.forEach(function(r0){var _done=(Array.isArray(r0.checks)?r0.checks:typeof r0.checks==='string'?r0.checks.split(''):[]).filter(Boolean).length;rh+='<div>· '+r0.name+' <span style="color:#9aa7b3;font-size:12px">'+_done+'/7</span></div>';});
   rh+='</div>';
  }
  if(R.book.length){

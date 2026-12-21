@@ -259,7 +259,10 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 window.jzReportErr=function(msg,fn,ln){
  if(fn)msg=msg+' @ '+String(fn).split('/').pop()+':'+ln;
  var seen=[];
- try{seen=JSON.parse(sessionStorage.getItem('jzErrSeen')||'[]');}catch(_){}
+ try{seen=JSON.parse(sessionStorage.getItem('jzErrSeen')||'[]');}catch(_){seen=window.__errSeen||[];}
+ if(!window.__errSeen)window.__errSeen=[];
+ if(window.__errSeen.indexOf(msg)>=0)return;
+ window.__errSeen.push(msg);
  if(seen.indexOf(msg)>=0)return;
  var d=document.getElementById('jzErrBar');
  if(!d){
@@ -2821,7 +2824,7 @@ function rRecount(){var tot=0,per={};R.rows.forEach(function(r){Object.keys(r.ch
 if(!R.mig15){R.mig15=1;var _t=rToday();R.rows.forEach(function(r){Object.keys(r.checks||{}).forEach(function(k){if(r.checks[k]===_t)delete r.checks[k];});});rRecount();rSave();}
 
 var rFilter=false;
-function rSave(){try{localStorage.setItem(RKEY,JSON.stringify(R));}catch(e){if(window.jzReportErr)jzReportErr('⚠️ 保存失败：背诵数据（打勾/时长）没写进本机，已自动下载救援备份','save',0);try{autoBackup(true);}catch(e2){}}}
+function rSave(){try{localStorage.setItem(RKEY,JSON.stringify(R));}catch(e){if(window.jzReportErr)jzReportErr('⚠️ 保存失败：背诵数据（打勾/时长）没写进本机','save',0);if(!window.__STORAGE_DEAD)try{autoBackup(true);}catch(e2){}}}
 function tocTotal(){try{return Math.max(1,document.querySelectorAll('#content h1,#content h2').length);}catch(e){return 42;}}
 var EGG=[0,1,2,4,7,15,30];
 function addD(d,n){var x=new Date(d+'T00:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2);}
@@ -2965,24 +2968,39 @@ document.addEventListener('click',function(e){
  if(p&&p.style.display==='block'&&!e.target.closest('#recPop')&&!e.target.closest('[onclick*="recTocPop"]'))p.style.display='none';
 });
 function backupAll(){
+ var _sf=function(f,d){try{var v=f();return (v===undefined||v===null)?d:v;}catch(e){return d;}};
+ var data={v:4,ts:new Date().toISOString()};
+ data.summary=_sf(function(){return {rows:(R.rows||[]).length,checks:(R.rows||[]).filter(function(r){var _c=Array.isArray(r.checks)?r.checks:(typeof r.checks==='string'?r.checks.split(''):[]);return _c.some(Boolean);}).length,wrong:((typeof QS!=='undefined'&&QS.wrong)||[]).length,days:Object.keys(R.days||{}).length,rtSec:R.rtSec||0};},{});
+ data.recite=_sf(function(){return R;},{rows:[],days:{},book:[],curStart:null,rounds:0,rtSec:0});
+ data.quiz=_sf(function(){return (typeof QS!=='undefined'?QS:null);},null);
+ data.marks=_sf(function(){return localStorage.getItem('jz_nb_all_marks')||'{}';},'{}');
+ data.pomo=_sf(function(){return localStorage.getItem('jz_pomo');},null);
+ data.pomo_log=_sf(function(){return ((typeof window!=='undefined'&&window.PLOG&&window.PLOG.length)?JSON.stringify(window.PLOG):(localStorage.getItem('jz_pomo_log')||'[]'));},'[]');
+ data.pomo_set=_sf(function(){return localStorage.getItem('jz_pomo_set');},null);
+ data.pomo_voice=_sf(function(){return localStorage.getItem('jz_pomo_voice');},null);
+ data.bold=_sf(function(){return localStorage.getItem('jz_bold_v1');},null);
+ data.bold_base=_sf(function(){return localStorage.getItem('jz_bold_v1_base');},null);
+ data.content=_sf(function(){return (typeof window.__stripImgs==='function')?window.__stripImgs(document.getElementById('content').innerHTML):(localStorage.getItem('jz_content_v1')||'');},'');
  try{
-  var data={v:4,ts:new Date().toISOString(),summary:{rows:(R.rows||[]).length,checks:(R.rows||[]).filter(function(r){var _c=Array.isArray(r.checks)?r.checks:(typeof r.checks==='string'?r.checks.split(''):[]);return _c.some(Boolean);}).length,wrong:((typeof QS!=='undefined'&&QS.wrong)||[]).length,days:Object.keys(R.days||{}).length,rtSec:R.rtSec||0},recite:R,quiz:(typeof QS!=='undefined'?QS:null),marks:localStorage.getItem('jz_nb_all_marks')||'{}',
-  pomo:localStorage.getItem('jz_pomo'),pomo_log:((typeof window!=='undefined'&&window.PLOG&&window.PLOG.length)?JSON.stringify(window.PLOG):(localStorage.getItem('jz_pomo_log')||'[]')),
-  pomo_set:localStorage.getItem('jz_pomo_set'),pomo_voice:localStorage.getItem('jz_pomo_voice'),
-  notes:localStorage.getItem('jz_nb_all'),notes_v11:localStorage.getItem('jz_nb_all_v11'),
-  bold:localStorage.getItem('jz_bold_v1'),bold_base:localStorage.getItem('jz_bold_v1_base'),content:(function(){try{return (typeof window.__stripImgs==='function')?window.__stripImgs(document.getElementById('content').innerHTML):(localStorage.getItem('jz_content_v1')||'');}catch(e){return localStorage.getItem('jz_content_v1')||'';}})()};
-  var blob=new Blob([JSON.stringify(data)],{type:'application/json'});
-  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  var txt=JSON.stringify(data);
+  var blob=new Blob([txt],{type:'application/json'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');a.href=url;
   a.download='教综备份.json';document.body.appendChild(a);a.click();
-  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
-  rSay('备份已下载（背诵+刷题+标记+番茄+笔记 全量）');
- }catch(e){rSay('备份失败');}
+  setTimeout(function(){try{URL.revokeObjectURL(url);a.remove();}catch(e){}},500);
+  rSay('已备份 '+Math.round(txt.length/1024)+'KB（背诵+刷题+番茄+笔记 全量）');
+ }catch(e){
+  try{navigator.clipboard.writeText(JSON.stringify(data)).then(function(){rSay('下载失败，已复制到剪贴板——请粘贴到备忘录保存');},function(){if(window.jzReportErr)jzReportErr('⚠️ 备份彻底失败：'+e.message,'backup',0);});}
+  catch(e2){if(window.jzReportErr)jzReportErr('⚠️ 备份彻底失败：'+e.message,'backup',0);}
+ }
 }
-var __lastAutoBak=0,__lastBakSig='';
+var __lastAutoBak=0,__lastBakSig='',__lastAnyBak=0;
 function __bakSig(){try{return JSON.stringify([R.rows,R.days,R.rtSec,R.book,((typeof QS!=='undefined'&&QS.wrong)||[]),((typeof QS!=='undefined'&&QS.rec)||{}),(typeof window!=='undefined'&&window.PLOG?window.PLOG.length:0)]);}catch(e){return String(Date.now());}}
 function autoBackup(force){
  try{
   var now=Date.now();
+  if(__lastAnyBak&&now-__lastAnyBak<600000)return;
+  __lastAnyBak=now;
   if(!force){
    if(now-__lastAutoBak<30*60*1000)return;
    var _sig=__bakSig();
@@ -3155,7 +3173,7 @@ function vRecDone(){
 var QKEY='jz_quiz_v1';
 var QS={wrong:[],done:0,rec:{},orderAll:0,pos:{}};
 try{var _q=JSON.parse(localStorage.getItem(QKEY)||'null');if(_q){for(var k2 in QS)if(_q[k2]!==undefined)QS[k2]=_q[k2];}}catch(e){}
-function qSave(){try{localStorage.setItem(QKEY,JSON.stringify(QS));}catch(e){if(window.jzReportErr)jzReportErr('⚠️ 保存失败：刷题/错题数据没写进本机，已自动下载救援备份','save',0);try{autoBackup(true);}catch(e2){}}}
+function qSave(){try{localStorage.setItem(QKEY,JSON.stringify(QS));}catch(e){if(window.jzReportErr)jzReportErr('⚠️ 保存失败：刷题/错题数据没写进本机','save',0);if(!window.__STORAGE_DEAD)try{autoBackup(true);}catch(e2){}}}
 var FQ=null;
 function qSay(m){var d=document.getElementById('quizStatus');if(d)d.textContent=m;setTimeout(function(){if(d)d.textContent='';},2500);}
 function renderQuizHome(){
@@ -3381,12 +3399,14 @@ window.setView=function(v){
 /* ---------- 内容加载：图片占位版全文(小体积·全保真·防5MB超限) ---------- */
 var __origHTML=content.innerHTML;
 var saved=null;try{saved=localStorage.getItem(KEY);}catch(e){}
+try{localStorage.setItem('__jz_t','1');localStorage.removeItem('__jz_t');}catch(e){window.__STORAGE_DEAD=1;}
+if(window.__STORAGE_DEAD)setTimeout(function(){if(window.jzReportErr)jzReportErr('⚠️ 本机存储不可用（你可能是在主屏幕App里打开）——数据只在内存，请改用Safari打开本站，或点「备份」手动导出保存','dead',0);},800);
 if(saved&&saved.trim()){content.innerHTML=saved;}
 var CKEY='jz_content_v1';
 function __stripImgs(html){var n=0;return html.replace(/<img\b[^>]*>/gi,function(tag){if(!/src="data:/i.test(tag))return tag;var t2=tag.replace(/\s*src="data:[^"]*"/i,'');return t2.replace(/<img\b/i,'<img data-jzsrc="'+(n++)+'"');});}
 function __fillImgs(html){var srcs=[];var raw=(__origHTML||'').match(/<img\b[^>]*src="data:[^"]*"[^>]*>/gi)||[];raw.forEach(function(t){var m=t.match(/src="data:[^"]*"/i);if(m)srcs.push(m[0]);});return html.replace(/<img\b[^>]*>/gi,function(tag){var m=tag.match(/data-jzsrc="(\d+)"/);if(!m)return tag;var s=srcs[+m[1]];if(!s)return tag;if(/\ssrc=/i.test(tag))return tag.replace(/\ssrc="[^"]*"/i,' '+s);return tag.replace(/<img\b/i,'<img '+s);});}
 window.__stripImgs=__stripImgs;
-function __saveContent(){try{localStorage.setItem(CKEY,__stripImgs(content.innerHTML));}catch(e){if(window.jzReportErr)jzReportErr('⚠️ 保存失败：笔记没写进本机，已自动下载救援备份','save',0);try{autoBackup(true);}catch(e2){}}}
+function __saveContent(){try{var _s=__stripImgs(content.innerHTML);var _sig=_s.length+':'+_s.charCodeAt(50)+':'+_s.charCodeAt(_s.length-50);if(_sig===window.__lastCSig)return;window.__lastCSig=_sig;localStorage.setItem(CKEY,_s);}catch(e){if(window.jzReportErr)jzReportErr('⚠️ 保存失败：笔记没写进本机','save',0);if(!window.__STORAGE_DEAD)try{autoBackup(true);}catch(e2){}}}
 function __loadContent(){try{var sv=localStorage.getItem(CKEY);if(!sv)return;content.innerHTML=__fillImgs(sv);}catch(e){}}
 __loadContent();
 try{['jz_nb_all','jz_nb_all_v11'].forEach(function(k){var v=localStorage.getItem(k);if(v&&v.length>400000)localStorage.removeItem(k);});}catch(e){}

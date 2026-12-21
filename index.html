@@ -3951,9 +3951,11 @@ function pomoDraw(){
  var lg=document.getElementById('ppLog');
  if(lg){var t0=pomoDay(),h='';
   for(var i=PLOG.length-1;i>=0&&i>=PLOG.length-12;i--){var x=PLOG[i];if(pomoDayStr(x.ts)!==t0)continue;
-   var st=new Date(x.ts);var en=new Date(x.ts+x.dur*1000);
+   var _gap=0;(x.timeline||[]).forEach(function(p){if(p.resumeAt!=null)_gap+=p.resumeAt-p.pauseAt;});
+   var st=new Date(x.ts);var en=new Date(x.ts+(x.dur||0)*1000+_gap*1000);
    var f=function(d){return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);};
-   var tt2=x.type==='focus'?['🍅','专注']:x.type==='rest'?['🌿','休息']:x.type==='skip'?['⏭️','跳过']:['⏸','暂停'];h+='<div class="lg'+(x.type==='rest'?' r':'')+'"><span>'+tt2[0]+'</span><span class="tm">'+f(st)+'–'+f(en)+'</span><b>'+tt2[1]+'</b><span class="dr">'+Math.round(x.dur/60)+' 分钟</span></div>';}
+   var tlc='';(x.timeline||[]).forEach(function(p){var pc=new Date(x.ts+(p.pauseAt||0)*1000);tlc+=' <span style="color:#e67e22;font-weight:700">⏸ '+f(pc)+(p.resumeAt!=null?'–'+f(new Date(x.ts+p.resumeAt*1000)):'')+'</span>';});
+   var tt2=x.type==='focus'?['🍅','专注']:x.type==='rest'?['🌿','休息']:x.type==='skip'?['⏭️','跳过']:['⏹','中止'];h+='<div class="lg'+(x.type==='rest'?' r':'')+'"><span>'+tt2[0]+'</span><span class="tm">'+f(st)+'–'+f(en)+'</span><b>'+tt2[1]+'</b><span class="dr">'+Math.round(x.dur/60)+' 分钟</span>'+tlc+'</div>';}
   lg.innerHTML=h||'<div style="color:#c9a99f">今天的专注记录会显示在这里</div>';}
  pomoHistRender();
 }
@@ -4007,7 +4009,7 @@ window.pomoSkip=function(){
    PLOG.push(_e);if(PLOG.length>800)PLOG.shift();try{localStorage.setItem('jz_pomo_log',JSON.stringify(PLOG));}catch(e){}
   }
   pomo.cur=null;pomoCredit();pomo.cyc++;pomo.mode='r';pomo.rtotal=(pomo.cyc%4===0)?PSET.l*60:PSET.r*60;pomo.left=pomo.rtotal;}
- else{pomoLog('rest',pomo.rtotal);pomo.mode='w';pomo.left=PSET.w*60;}
+ else{var _re=pomo.rtotal-pomo.left;if(_re>=5)pomoLog('rest',_re);pomo.mode='w';pomo.left=PSET.w*60;pomo.work=0;}
  pomoSave();pomoDraw();};
 window.pomoOpen=function(){var pg=document.getElementById('pomoPage');if(pg)pg.style.display='flex';pomoDraw();};
 window.pomoToggle=function(){var pg=document.getElementById('pomoPage');if(!pg)return;pg.style.display=pg.style.display==='flex'?'none':'flex';if(pg.style.display==='flex')pomoDraw();};

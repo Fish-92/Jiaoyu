@@ -276,7 +276,7 @@ window.jzReportErr=function(msg,fn,ln){
  d._curMsg=msg;d.style.display='block';
  d.firstChild.textContent=msg+'（点✕关闭，本次不再提示同类错误）';
 };
-window.addEventListener('error',function(e){window.jzReportErr('⚠️ 脚本错误: '+(e.message||'?'),e.filename||'',e.lineno||0);});
+window.addEventListener('error',function(e){if(e&&e.message==='Script error.'&&!e.filename)return;window.jzReportErr('⚠️ 脚本错误: '+(e.message||'?'),e.filename||'',e.lineno||0);});
 </script>
 <style>
 .tcard{background:rgba(255,255,255,.62);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.85);border-radius:20px;box-shadow:0 8px 28px rgba(30,60,100,.18);padding:10px;display:none;z-index:5}
@@ -2853,7 +2853,7 @@ function rAdd(name){
  if(st)st.innerHTML='已加入（今天开始复习） · <span style="color:#2b5d8a;cursor:pointer;text-decoration:underline" onclick="rUndo()">↩ 误点撤回</span>';
  rLast={addRowId:R.rows[0].id};
 }
-function rCk(id,idx){var r=R.rows.find(function(x){return x.id===id;});if(!r)return;
+function rCk(id,idx){var r=R.rows.find(function(x){return x.id===id;});if(!r&&typeof id==='number')r=R.rows[id];if(!r)return;
  var t=rToday();
  rLast={id:id,idx:idx,was:!!r.checks[idx],prev:r.checks[idx]||null};
  if(r.checks[idx]){delete r.checks[idx];R.rounds=Math.max(0,R.rounds-1);var td=rToday();if(R.days[td])R.days[td].rounds=Math.max(0,R.days[td].rounds-1);}

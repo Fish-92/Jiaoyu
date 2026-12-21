@@ -3909,6 +3909,7 @@ function pomoDraw(){
  pomoHistRender();
 }
 function pomoHistToggle(){var el=document.getElementById('ppHist');var open=el.style.display!=='none';el.style.display=open?'none':'block';document.getElementById('ppHistArrow').textContent=open?'▸':'▾';if(!open)pomoHistRender();}
+window.pomoHistToggle=pomoHistToggle;
 function pomoHistRender(){var el=document.getElementById('ppHist');if(!el)return;var by={};
  PLOG.forEach(function(x){if(x.type==='rest')return;var d=pomoDayStr(x.ts);if(!by[d])by[d]={n:0,sec:0};by[d].n++;by[d].sec+=x.dur||0;});
  var days=Object.keys(by).sort().reverse().slice(0,7);

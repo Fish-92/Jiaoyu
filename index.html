@@ -3966,12 +3966,12 @@ function pomoHistRender(){var el=document.getElementById('ppHist');if(!el)return
  if(!days.length){el.innerHTML='<div style="color:#c9a99f;font-size:12.5px">暂无历史记录</div>';return;}
  el.innerHTML=days.map(function(d){
   var items=by[d],focusN=0,sec=0,lines='';
+  var _hh=function(dt){return dt.toTimeString().slice(0,5);};
   items.slice().reverse().forEach(function(x){
    if(x.type==='rest'){lines+='<div style="color:#c9a99f;font-size:12px;padding:1px 0 1px 18px">☕ '+new Date(x.ts).toTimeString().slice(0,5)+' · 休息 '+fmtSec(x.dur||0)+'</div>';return;}
    if(x.type==='focus'){focusN++;sec+=x.dur||0;
     var _gap=0;(x.timeline||[]).forEach(function(p){if(p.resumeAt!=null)_gap+=p.resumeAt-p.pauseAt;});
     var _st=new Date(x.ts),_en=new Date(x.ts+(x.dur||0)*1000+_gap*1000);
-    var _hh=function(dt){return dt.toTimeString().slice(0,5);};
     var tl='';(x.timeline||[]).forEach(function(p){var pc=new Date(x.ts+(p.pauseAt||0)*1000);tl+=' <span style="color:#e67e22">⏸ '+_hh(pc)+(p.resumeAt!=null?'–'+_hh(new Date(x.ts+p.resumeAt*1000)):'')+'</span>';});
     lines+='<div style="font-size:12.5px;padding:2px 0 2px 18px"><span style="color:#c0392b">🍅</span> '+_hh(_st)+'–'+_hh(_en)+' · '+fmtSec(x.dur||0)+tl+'</div>';
    }else if(x.type==='pause'){sec+=x.dur||0;

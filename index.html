@@ -3833,6 +3833,7 @@ window.pomo=pomo;window.pomoDraw=pomoDraw;
 try{var _p=JSON.parse(localStorage.getItem('jz_pomo')||'null');if(_p){if(_p.mode)pomo.mode=_p.mode;if(_p.left)pomo.left=_p.left;if(_p.cyc)pomo.cyc=_p.cyc;if(_p.work)pomo.work=_p.work;if(_p.rtotal)pomo.rtotal=_p.rtotal;}}catch(e){}
 var PLOG=[];
 try{var _pl=JSON.parse(localStorage.getItem('jz_pomo_log')||'[]');if(_pl)PLOG=_pl;}catch(e){}
+window.PLOG=PLOG;window.pomoDay=pomoDay;window.pomoDayStr=pomoDayStr;
 var TIPS=['起来倒杯水，慢慢喝完','闭眼转一转眼球，看看远处','站起来伸展一下肩颈','深呼吸 10 次','去洗把脸，清醒一下','活动手腕和手指','离开屏幕，望望窗外','做几次耸肩和转肩'];
 var SVG_PAUSE='<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><rect x="5.5" y="4" width="4.5" height="16" rx="1.2"/><rect x="14" y="4" width="4.5" height="16" rx="1.2"/></svg>';
 var SVG_PLAY='<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M7 4.5l13 7.5-13 7.5z"/></svg>';

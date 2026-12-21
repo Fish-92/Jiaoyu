@@ -2966,7 +2966,7 @@ document.addEventListener('click',function(e){
 });
 function backupAll(){
  try{
-  var data={v:4,ts:new Date().toISOString(),summary:{rows:(R.rows||[]).length,checks:(R.rows||[]).filter(function(r){return (r.checks||[]).some(Boolean);}).length,wrong:((typeof QS!=='undefined'&&QS.wrong)||[]).length,days:Object.keys(R.days||{}).length,rtSec:R.rtSec||0},recite:R,quiz:(typeof QS!=='undefined'?QS:null),marks:localStorage.getItem('jz_nb_all_marks')||'{}',
+  var data={v:4,ts:new Date().toISOString(),summary:{rows:(R.rows||[]).length,checks:(R.rows||[]).filter(function(r){var _c=Array.isArray(r.checks)?r.checks:(typeof r.checks==='string'?r.checks.split(''):[]);return _c.some(Boolean);}).length,wrong:((typeof QS!=='undefined'&&QS.wrong)||[]).length,days:Object.keys(R.days||{}).length,rtSec:R.rtSec||0},recite:R,quiz:(typeof QS!=='undefined'?QS:null),marks:localStorage.getItem('jz_nb_all_marks')||'{}',
   pomo:localStorage.getItem('jz_pomo'),pomo_log:localStorage.getItem('jz_pomo_log'),
   pomo_set:localStorage.getItem('jz_pomo_set'),pomo_voice:localStorage.getItem('jz_pomo_voice'),
   notes:localStorage.getItem('jz_nb_all'),notes_v11:localStorage.getItem('jz_nb_all_v11'),
@@ -3175,6 +3175,7 @@ function qNorm(s){return String(s).toLowerCase().replace(/[^\w\u4e00-\u9fff]/g,'
 function qNext(){var list=qList();FQ.idx++;FQ.reveal=false;if(FQ.idx>=list.length)qEnd();else qRender();}
 function qRender(){
  var list=qList(),q=list[FQ.idx];
+ if(!q){qEnd();return;}
  var h='<div class="qbar"><span class="lb">'+(FQ.mode==='wrong'?'错题重练 · '+q.c:'刷题 · '+q.c)+'</span><button class="mbtn" style="padding:3px 10px;font-size:13px;border-color:#c0392b;color:#c0392b" onclick="qExit()">✕ 退出</button></div>';
  h+='<div class="qbar"><span>'+(FQ.idx+1)+' / '+list.length+'</span><span class="tgl" id="qCat"><div class="on">'+(FQ.mode==='wrong'?'错题重练':'顺序')+'</div></span></div>';
  var ansArr=String(q.a).split(/[；;]/);
@@ -3247,6 +3248,7 @@ function qSubmit(){
 function qShow(){
  if(FQ.reveal)return;FQ.reveal=true;
  var q=qList()[FQ.idx];
+ if(!q){qEnd();return;}
  var ansArr=String(q.a).split(/[；;]/);
  document.querySelectorAll('#qStem .qblank').forEach(function(ip){
   var bi=+ip.getAttribute('data-i');
@@ -3258,6 +3260,7 @@ function qShow(){
 }
 function qGrade(ok,keep,wrongIdx){
  var list=qList(),q=list[FQ.idx];
+ if(!q)return;
  var rk=QS.rec[q.t]||(QS.rec[q.t]={seen:0,ok:0});rk.seen++;if(ok)rk.ok++;
  if(!ok&&FQ.mode!=='wrong'){FQ.wrong.push(q);
   if(!QS.wrong.some(function(x){return x.t===q.t})){QS.wrong.push({t:q.t,a:q.a,c:q.c,b:(wrongIdx||[])});if(QS.wrong.length>400)QS.wrong.shift();}
@@ -3269,7 +3272,10 @@ function qGrade(ok,keep,wrongIdx){
  QS.pos[FQ.ci]=FQ.idx+1;qSave();
  if(keep)return;
  FQ.idx++;FQ.reveal=false;
- if(FQ.idx>=list.length)qEnd();else qRender();
+ var _nl=qList();
+ if(FQ.idx>=_nl.length){qEnd();}
+ else if(!_nl[FQ.idx]){qEnd();}
+ else{qRender();}
 }
 function qEnd(){
  var list=qList(),w=FQ.wrong;

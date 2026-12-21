@@ -2875,7 +2875,7 @@ function rArchive(){
  var sec=R.rtSec||0;
  if(R.rounds===0&&R.rows.filter(function(r){return r.start>=R.curStart;}).length===0&&sec===0){rSay('本轮还没有记录');return;}
  R.book.push({start:R.curStart,end:rToday(),rounds:R.rounds,sec:sec,items:R.rows.filter(function(r){return r.start>=R.curStart;}).length});
- try{if(typeof PLOG!=='undefined'){PLOG.push({ty:'round',ts:Date.now(),dur:0});localStorage.setItem('jz_pomo_log',JSON.stringify(PLOG));}}catch(e){}
+ try{if(typeof PLOG!=='undefined'){PLOG.push({type:'round',ts:Date.now(),dur:0});localStorage.setItem('jz_pomo_log',JSON.stringify(PLOG));}}catch(e){}
  R.rounds=0;R.rtSec=0;R.curStart=rToday();rSave();renderRec();
  rSay('已归档第 '+R.book.length+' 轮，第 '+(R.book.length+1)+' 轮开始');
 }
@@ -2885,8 +2885,8 @@ function renderRec(){
  var t0=new Date();t0.setHours(0,0,0,0);var today=rToday();
  // ===== 时长以番茄日志(PLOG)为准自动重算并回写(防丢数据) =====
 var _ty=(typeof pomoDay==='function'?pomoDay():today),_tSec=0,_rSec=0,_rs=R.curStart||_ty,_mkTs=0;
-try{(window.PLOG||[]).forEach(function(x){if(x&&x.ty==='round')_mkTs=x.ts;});}catch(e){}
-try{(window.PLOG||[]).forEach(function(x){if(!x||x.ty==='rest'||x.ty==='round')return;var ds=(typeof pomoDayStr==='function'?pomoDayStr(x.ts):'');var du=x.dur||0;if(ds===_ty)_tSec+=du;if(_mkTs?(x.ts>=_mkTs):(ds>=_rs))_rSec+=du;});}catch(e){}
+try{(window.PLOG||[]).forEach(function(x){if(x&&x.type==='round')_mkTs=x.ts;});}catch(e){}
+try{(window.PLOG||[]).forEach(function(x){if(!x||x.type==='rest'||x.type==='round')return;var ds=(typeof pomoDayStr==='function'?pomoDayStr(x.ts):'');var du=x.dur||0;if(ds===_ty)_tSec+=du;if(_mkTs?(x.ts>=_mkTs):(ds>=_rs))_rSec+=du;});}catch(e){}
 var _chg=false;
 try{if(!R.days[_ty])R.days[_ty]={rounds:0,sec:0};if(R.days[_ty].sec!==_tSec){R.days[_ty].sec=_tSec;_chg=true;}if((R.rtSec||0)!==_rSec){R.rtSec=_rSec;_chg=true;}}catch(e){}
 if(_chg&&typeof rSave==='function')rSave();

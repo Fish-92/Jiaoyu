@@ -325,7 +325,7 @@ window.addEventListener('error',function(e){if(e&&e.message==='Script error.'&&!
 #ttsProg{font-size:12.5px;color:#41576b;font-variant-numeric:tabular-nums;flex:1;text-align:center}
 #ttsClose{width:26px;height:26px;border-radius:50%;border:1px solid #d9e2ec;background:#fff;color:#9aa7b3;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 body.jz-editing #content{outline:2.5px dashed #d94343;outline-offset:8px;border-radius:8px;background:#fffdf2}
-body.jz-editing::after{content:'✏️ 编辑模式开启中 · 再点「✅ 编辑中」退出';position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#c0392b;color:#fff;font-size:13.5px;font-weight:700;padding:7px 18px;border-radius:999px;z-index:150;box-shadow:0 3px 12px rgba(0,0,0,.22)}
+
 </style>
 <div id="topbar"><div class="tb-line"><span class="tb-seg l"></span><span class="tb-mid"><span class="tb-dot"></span><span class="tb-dm"></span><svg class="tb-book" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2b5d8a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7.5 4.5 4 5v13.5c3.5-.5 6 0 8 1.5 2-1.5 4.5-2 8-1.5V5c-3.5-.5-6 0-8 1.5Z"/><path d="M12 6.5V20"/></svg><span class="tb-dm"></span><span class="tb-dot"></span></span><span class="tb-seg r"></span></div></div>
 <script>window.addEventListener('DOMContentLoaded',function(){var pg=window.panelGroup;if(!pg)return;var wrap=function(g){pg(g);setTimeout(function(){document.querySelectorAll('#cardBb button').forEach(function(b){var t=b.textContent;if(t.indexOf('朗读本节')>-1||t.indexOf('语速')>-1)b.remove();});},0);};window.panelGroup=wrap;});</script>
@@ -2824,7 +2824,7 @@ function rRecount(){var tot=0,per={};R.rows.forEach(function(r){Object.keys(r.ch
 if(!R.mig15){R.mig15=1;var _t=rToday();R.rows.forEach(function(r){Object.keys(r.checks||{}).forEach(function(k){if(r.checks[k]===_t)delete r.checks[k];});});rRecount();rSave();}
 
 var rFilter=false;
-function rSave(){try{localStorage.setItem(RKEY,JSON.stringify(R));}catch(e){if(window.jzReportErr)jzReportErr('⚠️ 保存失败：背诵数据（打勾/时长）没写进本机','save',0);if(!window.__STORAGE_DEAD)try{autoBackup(true);}catch(e2){}}}
+function rSave(){try{localStorage.setItem(RKEY,JSON.stringify(R));}catch(e){if(window.jzReportErr)jzReportErr('⚠️ 保存失败：背诵数据（打勾/时长）没写进本机','save',0);}}
 function tocTotal(){try{return Math.max(1,document.querySelectorAll('#content h1,#content h2').length);}catch(e){return 42;}}
 var EGG=[0,1,2,4,7,15,30];
 function addD(d,n){var x=new Date(d+'T00:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2);}
@@ -2994,30 +2994,6 @@ function backupAll(){
   catch(e2){if(window.jzReportErr)jzReportErr('⚠️ 备份彻底失败：'+e.message,'backup',0);}
  }
 }
-var __lastAutoBak=0,__lastBakSig='',__lastAnyBak=0;
-function __bakSig(){try{return JSON.stringify([R.rows,R.days,R.rtSec,R.book,((typeof QS!=='undefined'&&QS.wrong)||[]),((typeof QS!=='undefined'&&QS.rec)||{}),(typeof window!=='undefined'&&window.PLOG?window.PLOG.length:0)]);}catch(e){return String(Date.now());}}
-function autoBackup(force){
- try{
-  var now=Date.now();
-  if(__lastAnyBak&&now-__lastAnyBak<600000)return;
-  __lastAnyBak=now;
-  if(!force){
-   if(now-__lastAutoBak<30*60*1000)return;
-   var _sig=__bakSig();
-   if(_sig===__lastBakSig)return;
-   __lastBakSig=_sig;
-  }
-  __lastAutoBak=now;
-  var data={v:4,ts:new Date().toISOString(),auto:1,summary:{rows:(R.rows||[]).length,checks:(R.rows||[]).filter(function(r){var _c=Array.isArray(r.checks)?r.checks:(typeof r.checks==='string'?r.checks.split(''):[]);return _c.some(Boolean);}).length,wrong:((typeof QS!=='undefined'&&QS.wrong)||[]).length,rtSec:R.rtSec||0},recite:R,quiz:(typeof QS!=='undefined'?QS:null),marks:localStorage.getItem('jz_nb_all_marks')||'{}',pomo:localStorage.getItem('jz_pomo'),pomo_log:((typeof window!=='undefined'&&window.PLOG&&window.PLOG.length)?JSON.stringify(window.PLOG):(localStorage.getItem('jz_pomo_log')||'[]')),pomo_set:localStorage.getItem('jz_pomo_set'),pomo_voice:localStorage.getItem('jz_pomo_voice'),bold:localStorage.getItem('jz_bold_v1'),bold_base:localStorage.getItem('jz_bold_v1_base'),content:(function(){try{return (typeof window.__stripImgs==='function')?window.__stripImgs(document.getElementById('content').innerHTML):(localStorage.getItem('jz_content_v1')||'');}catch(e){return localStorage.getItem('jz_content_v1')||'';}})()};
-  var blob=new Blob([JSON.stringify(data)],{type:'application/json'});
-  var url=URL.createObjectURL(blob);
-  var a=document.createElement('a');
-  a.href=url;a.download='教综自动备份_'+new Date().toISOString().slice(0,16).replace('T','_').replace(/:/g,'')+'.json';
-  document.body.appendChild(a);a.click();
-  setTimeout(function(){try{a.remove();URL.revokeObjectURL(url);}catch(e){}},4000);
- }catch(e){}
-}
-setInterval(function(){try{autoBackup(false);}catch(e){}},60*1000);
 function importAll(inp){
  var f=inp.files[0];if(!f)return;
  var rd=new FileReader();
@@ -3173,7 +3149,7 @@ function vRecDone(){
 var QKEY='jz_quiz_v1';
 var QS={wrong:[],done:0,rec:{},orderAll:0,pos:{}};
 try{var _q=JSON.parse(localStorage.getItem(QKEY)||'null');if(_q){for(var k2 in QS)if(_q[k2]!==undefined)QS[k2]=_q[k2];}}catch(e){}
-function qSave(){try{localStorage.setItem(QKEY,JSON.stringify(QS));}catch(e){if(window.jzReportErr)jzReportErr('⚠️ 保存失败：刷题/错题数据没写进本机','save',0);if(!window.__STORAGE_DEAD)try{autoBackup(true);}catch(e2){}}}
+function qSave(){try{localStorage.setItem(QKEY,JSON.stringify(QS));}catch(e){if(window.jzReportErr)jzReportErr('⚠️ 保存失败：刷题/错题数据没写进本机','save',0);}}
 var FQ=null;
 function qSay(m){var d=document.getElementById('quizStatus');if(d)d.textContent=m;setTimeout(function(){if(d)d.textContent='';},2500);}
 function renderQuizHome(){
@@ -3406,7 +3382,7 @@ var CKEY='jz_content_v1';
 function __stripImgs(html){var n=0;return html.replace(/<img\b[^>]*>/gi,function(tag){if(!/src="data:/i.test(tag))return tag;var t2=tag.replace(/\s*src="data:[^"]*"/i,'');return t2.replace(/<img\b/i,'<img data-jzsrc="'+(n++)+'"');});}
 function __fillImgs(html){var srcs=[];var raw=(__origHTML||'').match(/<img\b[^>]*src="data:[^"]*"[^>]*>/gi)||[];raw.forEach(function(t){var m=t.match(/src="data:[^"]*"/i);if(m)srcs.push(m[0]);});return html.replace(/<img\b[^>]*>/gi,function(tag){var m=tag.match(/data-jzsrc="(\d+)"/);if(!m)return tag;var s=srcs[+m[1]];if(!s)return tag;if(/\ssrc=/i.test(tag))return tag.replace(/\ssrc="[^"]*"/i,' '+s);return tag.replace(/<img\b/i,'<img '+s);});}
 window.__stripImgs=__stripImgs;
-function __saveContent(){try{var _s=__stripImgs(content.innerHTML);var _sig=_s.length+':'+_s.charCodeAt(50)+':'+_s.charCodeAt(_s.length-50);if(_sig===window.__lastCSig)return;window.__lastCSig=_sig;localStorage.setItem(CKEY,_s);}catch(e){if(window.jzReportErr)jzReportErr('⚠️ 保存失败：笔记没写进本机','save',0);if(!window.__STORAGE_DEAD)try{autoBackup(true);}catch(e2){}}}
+function __saveContent(){try{var _s=__stripImgs(content.innerHTML);var _sig=_s.length+':'+_s.charCodeAt(50)+':'+_s.charCodeAt(_s.length-50);if(_sig===window.__lastCSig)return;window.__lastCSig=_sig;localStorage.setItem(CKEY,_s);}catch(e){if(window.jzReportErr)jzReportErr('⚠️ 保存失败：笔记没写进本机','save',0);}}
 function __loadContent(){try{var sv=localStorage.getItem(CKEY);if(!sv)return;content.innerHTML=__fillImgs(sv);}catch(e){}}
 __loadContent();
 try{['jz_nb_all','jz_nb_all_v11'].forEach(function(k){var v=localStorage.getItem(k);if(v&&v.length>400000)localStorage.removeItem(k);});}catch(e){}

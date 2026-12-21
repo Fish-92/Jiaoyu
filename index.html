@@ -256,8 +256,8 @@ details.map .mapcap{color:#41576b;font-size:13px;text-align:center;margin:2px 0;
 [data-czr],[data-czr] *{color:#2e7d36 !important}
 </style>
 <body><script>
-window.addEventListener('error',function(e){
- var msg='⚠️ 脚本错误: '+(e.message||'?')+' @ '+(e.filename||'').split('/').pop()+':'+(e.lineno||'?');
+window.jzReportErr=function(msg,fn,ln){
+ if(fn)msg=msg+' @ '+String(fn).split('/').pop()+':'+ln;
  var seen=[];
  try{seen=JSON.parse(sessionStorage.getItem('jzErrSeen')||'[]');}catch(_){}
  if(seen.indexOf(msg)>=0)return;
@@ -275,7 +275,8 @@ window.addEventListener('error',function(e){
  }
  d._curMsg=msg;d.style.display='block';
  d.firstChild.textContent=msg+'（点✕关闭，本次不再提示同类错误）';
-});
+};
+window.addEventListener('error',function(e){window.jzReportErr('⚠️ 脚本错误: '+(e.message||'?'),e.filename||'',e.lineno||0);});
 </script>
 <style>
 .tcard{background:rgba(255,255,255,.62);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.85);border-radius:20px;box-shadow:0 8px 28px rgba(30,60,100,.18);padding:10px;display:none;z-index:5}
@@ -2820,7 +2821,7 @@ function rRecount(){var tot=0,per={};R.rows.forEach(function(r){Object.keys(r.ch
 if(!R.mig15){R.mig15=1;var _t=rToday();R.rows.forEach(function(r){Object.keys(r.checks||{}).forEach(function(k){if(r.checks[k]===_t)delete r.checks[k];});});rRecount();rSave();}
 
 var rFilter=false;
-function rSave(){try{localStorage.setItem(RKEY,JSON.stringify(R));}catch(e){}}
+function rSave(){try{localStorage.setItem(RKEY,JSON.stringify(R));}catch(e){if(window.jzReportErr)jzReportErr('⚠️ 保存失败：背诵数据（打勾/时长）没写进本机，刷新会丢','save',0);}}
 function tocTotal(){try{return Math.max(1,document.querySelectorAll('#content h1,#content h2').length);}catch(e){return 42;}}
 var EGG=[0,1,2,4,7,15,30];
 function addD(d,n){var x=new Date(d+'T00:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2);}
@@ -2874,6 +2875,7 @@ function rArchive(){
  var sec=R.rtSec||0;
  if(R.rounds===0&&R.rows.filter(function(r){return r.start>=R.curStart;}).length===0&&sec===0){rSay('本轮还没有记录');return;}
  R.book.push({start:R.curStart,end:rToday(),rounds:R.rounds,sec:sec,items:R.rows.filter(function(r){return r.start>=R.curStart;}).length});
+ try{if(typeof PLOG!=='undefined'){PLOG.push({ty:'round',ts:Date.now(),dur:0});localStorage.setItem('jz_pomo_log',JSON.stringify(PLOG));}}catch(e){}
  R.rounds=0;R.rtSec=0;R.curStart=rToday();rSave();renderRec();
  rSay('已归档第 '+R.book.length+' 轮，第 '+(R.book.length+1)+' 轮开始');
 }
@@ -2881,8 +2883,14 @@ function fmtSec(s){s=Math.floor(s);var h=Math.floor(s/3600),m=Math.floor(s%3600/
 function renderRec(){
  if(!Array.isArray(R.rows))R.rows=[];if(!Array.isArray(R.book))R.book=[];if(!R.days||typeof R.days!=='object'||Array.isArray(R.days))R.days={};if(typeof R.rounds!=='number')R.rounds=0;if(typeof R.rtSec!=='number')R.rtSec=0;if(!R.curStart)R.curStart=rToday();
  var t0=new Date();t0.setHours(0,0,0,0);var today=rToday();
- if(typeof R.rtSec==='undefined')R.rtSec=rDaySec();
- var d=R.days[today]||{rounds:0,sec:0};
+ // ===== 时长以番茄日志(PLOG)为准自动重算并回写(防丢数据) =====
+var _ty=(typeof pomoDay==='function'?pomoDay():today),_tSec=0,_rSec=0,_rs=R.curStart||_ty,_mkTs=0;
+try{(window.PLOG||[]).forEach(function(x){if(x&&x.ty==='round')_mkTs=x.ts;});}catch(e){}
+try{(window.PLOG||[]).forEach(function(x){if(!x||x.ty==='rest'||x.ty==='round')return;var ds=(typeof pomoDayStr==='function'?pomoDayStr(x.ts):'');var du=x.dur||0;if(ds===_ty)_tSec+=du;if(_mkTs?(x.ts>=_mkTs):(ds>=_rs))_rSec+=du;});}catch(e){}
+var _chg=false;
+try{if(!R.days[_ty])R.days[_ty]={rounds:0,sec:0};if(R.days[_ty].sec!==_tSec){R.days[_ty].sec=_tSec;_chg=true;}if((R.rtSec||0)!==_rSec){R.rtSec=_rSec;_chg=true;}}catch(e){}
+if(_chg&&typeof rSave==='function')rSave();
+var d=R.days[today]||{rounds:0,sec:0};
  document.getElementById('recStats').innerHTML=
   '<div class="statbox"><div class="v">'+d.rounds+'</div><div class="l">今日背诵（轮）</div></div>'+
   '<div class="statbox"><div class="v">'+R.rounds+'</div><div class="l">本轮累计（轮）</div></div>'+
@@ -2958,7 +2966,7 @@ document.addEventListener('click',function(e){
 });
 function backupAll(){
  try{
-  var data={v:4,recite:R,quiz:(typeof QS!=='undefined'?QS:null),marks:localStorage.getItem('jz_nb_all_marks')||'{}',
+  var data={v:4,ts:new Date().toISOString(),summary:{rows:(R.rows||[]).length,checks:(R.rows||[]).filter(function(r){return (r.checks||[]).some(Boolean);}).length,wrong:((typeof QS!=='undefined'&&QS.wrong)||[]).length,days:Object.keys(R.days||{}).length,rtSec:R.rtSec||0},recite:R,quiz:(typeof QS!=='undefined'?QS:null),marks:localStorage.getItem('jz_nb_all_marks')||'{}',
   pomo:localStorage.getItem('jz_pomo'),pomo_log:localStorage.getItem('jz_pomo_log'),
   pomo_set:localStorage.getItem('jz_pomo_set'),pomo_voice:localStorage.getItem('jz_pomo_voice'),
   notes:localStorage.getItem('jz_nb_all'),notes_v11:localStorage.getItem('jz_nb_all_v11'),
@@ -2984,12 +2992,14 @@ function importAll(inp){
    if(d.pomo_log)localStorage.setItem('jz_pomo_log',d.pomo_log);
    if(d.pomo_set)localStorage.setItem('jz_pomo_set',d.pomo_set);
    if(d.pomo_voice)localStorage.setItem('jz_pomo_voice',d.pomo_voice);
-   if(d.notes)localStorage.setItem('jz_nb_all',d.notes);
-   if(d.notes_v11)localStorage.setItem('jz_nb_all_v11',d.notes_v11);
    if(d.bold)localStorage.setItem('jz_bold_v1',d.bold);
    if(d.bold_base)localStorage.setItem('jz_bold_v1_base',d.bold_base);
    if(d.content)localStorage.setItem('jz_content_v1',d.content);
-   rSay('导入成功，即将刷新…');setTimeout(function(){location.reload();},800);
+   var _kmap={recite:'jz_recite_v2',quiz:'jz_quiz_v1',marks:'jz_nb_all_marks',pomo:'jz_pomo',pomo_log:'jz_pomo_log',pomo_set:'jz_pomo_set',pomo_voice:'jz_pomo_voice',bold:'jz_bold_v1',bold_base:'jz_bold_v1_base',content:'jz_content_v1'};
+   var _fails=[];
+   Object.keys(_kmap).forEach(function(k){if(d[k]===undefined||d[k]===null)return;try{localStorage.setItem(_kmap[k],typeof d[k]==='string'?d[k]:JSON.stringify(d[k]));}catch(e){_fails.push(k);}});
+   var _msg='导入完成：背诵'+((d.summary&&d.summary.rows)||'?')+'节/'+((d.summary&&d.summary.checks)||'?')+'已打卡 · 错题'+((d.summary&&d.summary.wrong)||'?')+'条';if(d.ts)_msg+='（备份时间 '+d.ts.slice(0,16).replace('T',' ')+'）';if(_fails.length)_msg+=' ⚠️失败:'+_fails.join(',');
+   rSay(_msg+'，即将刷新…');setTimeout(function(){location.reload();},800);
   }catch(e){rSay('导入失败：'+e.message);}
  };
  rd.readAsText(f);
@@ -3123,7 +3133,7 @@ function vRecDone(){
 var QKEY='jz_quiz_v1';
 var QS={wrong:[],done:0,rec:{},orderAll:0,pos:{}};
 try{var _q=JSON.parse(localStorage.getItem(QKEY)||'null');if(_q){for(var k2 in QS)if(_q[k2]!==undefined)QS[k2]=_q[k2];}}catch(e){}
-function qSave(){try{localStorage.setItem(QKEY,JSON.stringify(QS));}catch(e){}}
+function qSave(){try{localStorage.setItem(QKEY,JSON.stringify(QS));}catch(e){if(window.jzReportErr)jzReportErr('⚠️ 保存失败：刷题/错题数据没写进本机','save',0);}}
 var FQ=null;
 function qSay(m){var d=document.getElementById('quizStatus');if(d)d.textContent=m;setTimeout(function(){if(d)d.textContent='';},2500);}
 function renderQuizHome(){
@@ -3347,9 +3357,11 @@ if(saved&&saved.trim()){content.innerHTML=saved;}
 var CKEY='jz_content_v1';
 function __stripImgs(html){var n=0;return html.replace(/<img\b[^>]*>/gi,function(tag){if(!/src="data:/i.test(tag))return tag;var t2=tag.replace(/\s*src="data:[^"]*"/i,'');return t2.replace(/<img\b/i,'<img data-jzsrc="'+(n++)+'"');});}
 function __fillImgs(html){var srcs=[];var raw=(__origHTML||'').match(/<img\b[^>]*src="data:[^"]*"[^>]*>/gi)||[];raw.forEach(function(t){var m=t.match(/src="data:[^"]*"/i);if(m)srcs.push(m[0]);});return html.replace(/<img\b[^>]*>/gi,function(tag){var m=tag.match(/data-jzsrc="(\d+)"/);if(!m)return tag;var s=srcs[+m[1]];if(!s)return tag;if(/\ssrc=/i.test(tag))return tag.replace(/\ssrc="[^"]*"/i,' '+s);return tag.replace(/<img\b/i,'<img '+s);});}
-function __saveContent(){try{localStorage.setItem(CKEY,__stripImgs(content.innerHTML));}catch(e){}}
+function __saveContent(){try{localStorage.setItem(CKEY,__stripImgs(content.innerHTML));}catch(e){if(window.jzReportErr)jzReportErr('⚠️ 保存失败：笔记没写进本机','save',0);}}
 function __loadContent(){try{var sv=localStorage.getItem(CKEY);if(!sv)return;content.innerHTML=__fillImgs(sv);}catch(e){}}
 __loadContent();
+try{['jz_nb_all','jz_nb_all_v11'].forEach(function(k){var v=localStorage.getItem(k);if(v&&v.length>400000)localStorage.removeItem(k);});}catch(e){}
+try{var _u=0;for(var i=0;i<localStorage.length;i++){var _k=localStorage.key(i);_u+=(_k==='jz_bold_v1_base'||_k==='jz_bold_v1_base')?0:((localStorage.getItem(_k)||'').length);}if(_u>3800000&&window.jzReportErr)jzReportErr('⚠️ 本机存储已用约'+Math.round(_u/100000)/10+'MB，接近上限，保存可能失败','quota',0);}catch(e){}
 /* ---------- 加粗差量持久化(防5MB超限) ---------- */
 var BKEY='jz_bold_v1';
 function __st(t){return t.replace(/\s+/g,'');}
@@ -3839,7 +3851,7 @@ function pomoTick(){
  if(pomo.left%10===0)pomoSave();
  pomoDraw();
 }
-function pomoCredit(log){if(!pomo.work)return;try{if(log&&pomo.mode==='w'&&pomo.work>=60)pomoLog('pause',pomo.work);var sec=pomo.work;pomo.work=0;var t=pomoDay();var k='jz_recite_v2';var d=JSON.parse(localStorage.getItem(k)||'{"rows":[],"rounds":0,"days":{}}');if(!d.days)d.days={};if(!d.days[t])d.days[t]={rounds:0,sec:0};d.days[t].sec=(d.days[t].sec||0)+sec;d.rtSec=(d.rtSec||0)+sec;localStorage.setItem(k,JSON.stringify(d));try{if(typeof R!=='undefined'){if(R.days){if(!R.days[t])R.days[t]={rounds:0,sec:0};R.days[t].sec=(R.days[t].sec||0)+sec;}R.rtSec=(R.rtSec||0)+sec;}}catch(e){}pomoSave();if(typeof renderRec==='function')renderRec();}catch(e){}}
+function pomoCredit(log){if(!pomo.work)return;try{if(log&&pomo.mode==='w'&&pomo.work>=60)pomoLog('pause',pomo.work);var sec=pomo.work;pomo.work=0;var t=pomoDay();var k='jz_recite_v2';var d=JSON.parse(localStorage.getItem(k)||'{"rows":[],"rounds":0,"days":{}}');if(!d.days)d.days={};if(!d.days[t])d.days[t]={rounds:0,sec:0};d.days[t].sec=(d.days[t].sec||0)+sec;d.rtSec=(d.rtSec||0)+sec;try{localStorage.setItem(k,JSON.stringify(d));}catch(e){if(window.jzReportErr)jzReportErr('⚠️ 保存失败：时长数据没写进本机（今日/本轮时长将丢失）','save',0);}try{if(typeof R!=='undefined'){if(R.days){if(!R.days[t])R.days[t]={rounds:0,sec:0};R.days[t].sec=(R.days[t].sec||0)+sec;}R.rtSec=(R.rtSec||0)+sec;}}catch(e){}pomoSave();if(typeof renderRec==='function')renderRec();}catch(e){}}
 function pomoDaySec(){var s=0,t0=pomoDay();PLOG.forEach(function(x){if(pomoDayStr(x.ts)===t0)s+=x.dur;});return s;}
 function pomoDayStr(ts){var d=new Date(ts);d.setHours(d.getHours()-4);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
 function pomoWeekSec(){var s=0,cut=Date.now()-7*86400000;PLOG.forEach(function(x){if(x.ts>=cut)s+=x.dur;});return s;}
